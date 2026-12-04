@@ -1,4 +1,7 @@
+# 填了 Key 的配置文件，千万别传上去
 .env
 .env.*
 !.env.example
+
+node_modules/
 .DS_Store

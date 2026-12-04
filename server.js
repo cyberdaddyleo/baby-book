@@ -8,13 +8,13 @@
   Key 都放在后台，页面里什么都不用填，适合公开给别人用。
 
   配置（环境变量，也可以写在同文件夹的 .env 文件里，一行一个 KEY=VALUE）
-    ARK_API_KEY           火山方舟 API Key：看图写故事 + 画背景（必填）
-    STORY_MODEL           看图写故事的模型，默认 doubao-seed-2-0-lite-260215
-    IMAGE_MODEL           画背景的模型，默认 doubao-seedream-5-0-260128；填 off 关闭
-    SPEECH_API_KEY        豆包语音（新版控制台）的 API Key：朗读 + 听宝宝说话
+    ARK_API_KEY           火山方舟 API Key：看图写故事 + 朗读 + 画背景（必填）
+    STORY_MODEL           看图写故事的模型，默认 doubao-seed-2-1-turbo-260628（已关闭深度思考）
+    AUDIO_MODEL           朗读的模型，默认 doubao-seed-audio-1-5-261128；填 off 关闭
+    IMAGE_MODEL           画背景的模型，默认 doubao-seedream-5-5-261028；填 off 关闭
+    SPEECH_API_KEY        豆包语音（新版控制台）的 API Key：只用于「听宝宝说话」（可选）
     SPEECH_APP_ID         或者用旧版控制台的 APP ID
     SPEECH_ACCESS_TOKEN   和 Access Token
-    TTS_SPEAKER           默认朗读音色，默认 zh_female_xiaoxue_uranus_bigtts（儿童绘本 2.0）
     ACCESS_CODE           访问口令（可选）。公开部署建议设置，防止别人刷你的额度
     ALLOW_ORIGIN          允许哪些网页跨域调用，默认 *；多个用英文逗号隔开
     RATE_LIMIT            每个 IP 每分钟最多调用几次，默认 40
@@ -46,12 +46,12 @@ var CFG = {
   arkBase: trim(E.ARK_BASE || 'https://ark.cn-beijing.volces.com/api/v3').replace(/\/+$/, ''),
   speechBase: trim(E.SPEECH_BASE || 'https://openspeech.bytedance.com').replace(/\/+$/, ''),
   arkKey: trim(E.ARK_API_KEY),
-  storyModel: trim(E.STORY_MODEL) || 'doubao-seed-2-0-lite-260215',
-  imageModel: trim(E.IMAGE_MODEL) || 'doubao-seedream-5-0-260128',
+  storyModel: trim(E.STORY_MODEL) || 'doubao-seed-2-1-turbo-260628',
+  audioModel: trim(E.AUDIO_MODEL) || 'doubao-seed-audio-1-5-261128',
+  imageModel: trim(E.IMAGE_MODEL) || 'doubao-seedream-5-5-261028',
   spKey: trim(E.SPEECH_API_KEY),
   spAppId: trim(E.SPEECH_APP_ID),
   spToken: trim(E.SPEECH_ACCESS_TOKEN),
-  speaker: trim(E.TTS_SPEAKER) || 'zh_female_xiaoxue_uranus_bigtts',
   code: trim(E.ACCESS_CODE),
   origins: trim(E.ALLOW_ORIGIN || '*').split(',').map(trim).filter(Boolean),
   rate: parseInt(E.RATE_LIMIT || '40', 10)
@@ -59,7 +59,8 @@ var CFG = {
 var FEAT = {
   chat: !!CFG.arkKey,
   image: !!CFG.arkKey && CFG.imageModel !== 'off',
-  speech: !!(CFG.spKey || (CFG.spAppId && CFG.spToken))
+  tts: !!CFG.arkKey && CFG.audioModel !== 'off',
+  asr: !!(CFG.spKey || (CFG.spAppId && CFG.spToken))
 };
 
 if (typeof fetch !== 'function') { console.error('需要 Node.js 18 或更新的版本（当前 ' + process.version + '）'); process.exit(1); }
@@ -128,22 +129,50 @@ function speechHeaders(resource, appHeader) {
   else { h[appHeader] = CFG.spAppId; h['X-Api-Access-Key'] = CFG.spToken; }
   return h;
 }
-function jsonObjects(t) {
-  var out = [], depth = 0, start = -1, inStr = false, esc = false;
-  for (var i = 0; i < t.length; i++) {
-    var ch = t.charAt(i);
-    if (inStr) { if (esc) esc = false; else if (ch === '\\') esc = true; else if (ch === '"') inStr = false; continue; }
-    if (ch === '"') { inStr = true; continue; }
-    if (ch === '{') { if (depth === 0) start = i; depth++; }
-    else if (ch === '}') { depth--; if (depth === 0 && start >= 0) { try { out.push(JSON.parse(t.slice(start, i + 1))); } catch (e) {} start = -1; } }
-  }
-  return out;
+/* ---------- 豆包朗读：Seed Audio 1.5（火山方舟） ---------- */
+// 每种讲故事的声音 = 豆包固定音色，用 speaker:// 指定；页面上录的「自己的声音」会把录音一起发过来
+var VOICES = {
+  mom:     {speaker: 'zh_female_wenroumama_uranus_bigtts',    tone: '像妈妈哄宝宝一样温柔'},
+  dad:     {speaker: 'zh_male_wennuanahu_uranus_bigtts',      tone: '温暖又有耐心'},
+  sister:  {speaker: 'zh_female_kailangjiejie_uranus_bigtts', tone: '活泼开朗'},
+  grandma: {speaker: 'zh_female_popo_uranus_bigtts',          tone: '慢悠悠的，很慈祥'},
+  teacher: {speaker: 'zh_female_xiaoxue_uranus_bigtts',       tone: '像讲绘本一样生动'},
+  kid:     {speaker: 'zh_male_naiqimengwa_uranus_bigtts',     tone: '奶声奶气、天真可爱'}
+};
+var PACE = {'-20': '语速慢一点', '-10': '语速稍慢', '0': '语速自然'};
+var TCACHE = new Map(), TPEND = {}, TBYTES = 0, TMAX = 60 * 1024 * 1024;   // 读过的句子放内存里，同一句不重复花钱
+var running = 0, queue = [];
+function limited(fn) {
+  return new Promise(function (ok, no) {
+    function go() { running++; fn().then(function (v) { running--; next(); ok(v); }, function (e) { running--; next(); no(e); }); }
+    function next() { if (queue.length && running < 3) queue.shift()(); }
+    if (running < 3) go(); else queue.push(go);
+  });
 }
-function ttsResource(speaker, wanted) {
-  if (wanted && /^[a-z0-9.\-]{3,40}$/.test(wanted)) return wanted;
-  if (/^S_/.test(speaker)) return 'seed-icl-2.0';
-  if (/uranus/.test(speaker)) return 'seed-tts-2.0';
-  return 'seed-tts-1.0';
+function seedAudio(text, voice, speed, ref, tone) {
+  var v = VOICES[voice] || VOICES.mom, refUrl = 'speaker://' + v.speaker, t = v.tone;
+  if (voice === 'custom') { refUrl = ref; t = String(tone || '亲切自然').slice(0, 30); }
+  var prompt = '安静的室内，没有背景音乐，没有其他声音。@音频1 用给小朋友讲童话故事的语气，' + t + '，' + (PACE[String(speed)] || PACE['-10']) + '，带着笑意，一字不差地读出下面这段话：“' + text + '”';
+  var key = crypto.createHash('sha1').update(refUrl + '|' + prompt + '|' + speed).digest('hex');
+  if (TCACHE.has(key)) { var hit = TCACHE.get(key); TCACHE.delete(key); TCACHE.set(key, hit); return Promise.resolve(hit); }
+  if (TPEND[key]) return TPEND[key];
+  function once(tries) {
+    return ark('/contents/generations', {model: CFG.audioModel, content: [{type: 'text', text: prompt}, {type: 'audio_url', audio_url: {url: refUrl}, role: 'reference_audio'}],
+      output_format: 'mp3', audio_config: {sample_rate: 24000, speech_rate: speed}, watermark: false}, 150000).then(function (r) {
+      var j = null; try { j = JSON.parse(r.text); } catch (e) {}
+      var a = j && j.content && j.content.audios && j.content.audios[0];
+      if (r.status === 429 && tries < 3) return new Promise(function (ok) { setTimeout(ok, 1500 * (tries + 1)); }).then(function () { return once(tries + 1); });
+      if (r.status >= 400 || !a || !a.url) throw new Error('豆包朗读没成功：' + ((j && j.error && j.error.message) || r.status));
+      // 豆包返回的是 24 小时有效的下载链接，后台把声音下载下来，页面做视频也能用
+      return fetch(a.url, {signal: timeout(60000)}).then(function (d) { if (!d.ok) throw new Error('下载豆包声音失败 ' + d.status); return d.arrayBuffer(); }).then(function (ab) { return Buffer.from(ab); });
+    });
+  }
+  TPEND[key] = limited(function () { return once(0); }).then(function (buf) {
+    delete TPEND[key]; TCACHE.set(key, buf); TBYTES += buf.length;
+    while (TBYTES > TMAX && TCACHE.size) { var k = TCACHE.keys().next().value; TBYTES -= TCACHE.get(k).length; TCACHE.delete(k); }
+    return buf;
+  }, function (e) { delete TPEND[key]; throw e; });
+  return TPEND[key];
 }
 
 /* ---------- 路由 ---------- */
@@ -164,34 +193,25 @@ function handleApi(req, res, route) {
     return readJSON(req, 64 * 1024).then(function (body) {
       var prompt = String(body.prompt || '').slice(0, 1200); if (!prompt) throw new Error('缺少画面描述');
       var size = /^\d{3,4}x\d{3,4}$/.test(body.size || '') ? body.size : '2304x1728';
-      return ark('/images/generations', {model: CFG.imageModel, prompt: prompt, size: size, response_format: 'b64_json', watermark: body.watermark !== false}, 180000);
+      return ark('/images/generations', {model: CFG.imageModel, prompt: prompt, size: size, response_format: 'b64_json', output_format: 'jpeg', watermark: body.watermark !== false}, 180000);
     }).then(function (r) { send(req, res, r.status, r.text, 'application/json; charset=utf-8'); });
   }
 
   if (route === '/api/tts') {
-    if (!FEAT.speech) return fail(req, res, 503, '后台还没配置豆包语音');
-    return readJSON(req, 64 * 1024).then(function (body) {
-      var text = String(body.text || '').slice(0, 600); if (!text) throw new Error('没有要读的字');
-      var speaker = /^[A-Za-z0-9_.\-]{2,80}$/.test(body.speaker || '') ? body.speaker : CFG.speaker;
-      var speed = Math.max(-50, Math.min(100, parseInt(body.speed, 10) || 0));
-      return fetch(CFG.speechBase + '/api/v3/tts/unidirectional', {
-        method: 'POST', headers: speechHeaders(ttsResource(speaker, body.resource), 'X-Api-App-Id'), signal: timeout(60000),
-        body: JSON.stringify({user: {uid: 'bb-storybook'}, req_params: {text: text, speaker: speaker, audio_params: {format: 'mp3', sample_rate: 24000, speech_rate: speed}}})
-      }).then(function (r) { return r.text().then(function (t) { return {status: r.status, text: t}; }); });
-    }).then(function (r) {
-      var parts = [], err = '';
-      jsonObjects(r.text).forEach(function (o) {
-        var code = o.code != null ? o.code : (o.header && o.header.code);
-        if (o.data && typeof o.data === 'string') parts.push(Buffer.from(o.data, 'base64'));
-        else if (code && code !== 0 && code !== 20000000) err = (o.message || (o.header && o.header.message) || '') + '（' + code + '）';
-      });
-      if (!parts.length) return fail(req, res, 502, '豆包朗读没成功' + (err ? '：' + err : '（' + r.status + '）'));
-      send(req, res, 200, Buffer.concat(parts), 'audio/mpeg');
-    });
+    if (!FEAT.tts) return fail(req, res, 503, '后台没开朗读（需要 ARK_API_KEY，且 AUDIO_MODEL 不是 off）');
+    return readJSON(req, 4 * 1024 * 1024).then(function (body) {
+      var text = String(body.text || '').replace(/\s+/g, ' ').trim().slice(0, 600); if (!text) throw new Error('没有要读的字');
+      var voice = String(body.voice || 'mom'), speed = String(body.speed) === '-20' ? -20 : String(body.speed) === '0' ? 0 : -10, ref = '';
+      if (voice === 'custom') {
+        ref = typeof body.ref === 'string' && /^data:audio\/(wav|mp3|mpeg);base64,[A-Za-z0-9+\/=]+$/.test(body.ref) ? body.ref : '';
+        if (!ref) throw new Error('缺少自己的声音的录音');
+      } else if (!VOICES[voice]) voice = 'mom';
+      return seedAudio(text, voice, speed, ref, body.tone);
+    }).then(function (buf) { send(req, res, 200, buf, 'audio/mpeg'); });
   }
 
   if (route === '/api/asr') {
-    if (!FEAT.speech) return fail(req, res, 503, '后台还没配置豆包语音');
+    if (!FEAT.asr) return fail(req, res, 503, '后台还没配置豆包语音识别');
     return readJSON(req, 12 * 1024 * 1024).then(function (body) {
       var audio = String(body.audio || ''); if (audio.length < 100) throw new Error('没有录到声音');
       var h = speechHeaders('volc.bigasr.auc_turbo', 'X-Api-App-Key'); h['X-Api-Sequence'] = '-1';
@@ -220,15 +240,15 @@ var server = http.createServer(function (req, res) {
   if (req.method === 'GET' && route === '/api/health') {
     var authed = codeOk(req);
     return send(req, res, 200, {ok: true, app: 'bb-storybook', needCode: !!CFG.code, authed: authed,
-      chat: authed && FEAT.chat, image: authed && FEAT.image, tts: authed && FEAT.speech, asr: authed && FEAT.speech,
-      storyModel: CFG.storyModel, imageModel: FEAT.image ? CFG.imageModel : '', speaker: CFG.speaker});
+      chat: authed && FEAT.chat, image: authed && FEAT.image, tts: authed && FEAT.tts, asr: authed && FEAT.asr,
+      storyModel: CFG.storyModel, audioModel: FEAT.tts ? CFG.audioModel : '', imageModel: FEAT.image ? CFG.imageModel : '', voices: Object.keys(VOICES)});
   }
   if (req.method === 'POST' && route.indexOf('/api/') === 0) {
     var p;
     try { p = handleApi(req, res, route); } catch (e) { return fail(req, res, 500, e.message); }
     if (p && p.catch) p.catch(function (e) {
       var msg = e && e.name === 'TimeoutError' ? '豆包这次有点慢，超时了，再试一次' : (e && e.message) || '后台出错了';
-      if (!res.headersSent) fail(req, res, /格式|缺少|没有|太大/.test(msg) ? 400 : 502, msg);
+      if (!res.headersSent) fail(req, res, /格式|缺少|没有要|太大/.test(msg) ? 400 : 502, msg);
     });
     return;
   }
@@ -244,7 +264,8 @@ var server = http.createServer(function (req, res) {
 server.listen(CFG.port, function () {
   console.log('宝宝的童话书 · 后台已启动：http://localhost:' + CFG.port);
   console.log('  看图写故事：' + (FEAT.chat ? '✓ ' + CFG.storyModel : '✗ 没配 ARK_API_KEY'));
+  console.log('  豆包朗读：  ' + (FEAT.tts ? '✓ ' + CFG.audioModel + '（6 个固定音色 + 自己录的声音）' : '✗ 关闭，朗读会用手机自带的声音'));
   console.log('  画背景：    ' + (FEAT.image ? '✓ ' + CFG.imageModel : '✗ 关闭'));
-  console.log('  豆包语音：  ' + (FEAT.speech ? '✓ 朗读 + 听宝宝说话（' + (CFG.spKey ? 'API Key' : 'APP ID + Access Token') + '）' : '✗ 没配，朗读会用手机自带的声音'));
+  console.log('  听宝宝说话：' + (FEAT.asr ? '✓ 豆包语音识别（' + (CFG.spKey ? 'API Key' : 'APP ID + Access Token') + '）' : '✗ 没配（可选），宝宝可以打字'));
   console.log('  访问口令：  ' + (CFG.code ? '已设置' : '没设置（公开部署建议设置 ACCESS_CODE）'));
 });
