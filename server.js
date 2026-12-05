@@ -8,10 +8,10 @@
   Key 都放在后台，页面里什么都不用填，适合公开给别人用。
 
   配置（环境变量，也可以写在同文件夹的 .env 文件里，一行一个 KEY=VALUE）
-    ARK_API_KEY           火山方舟 API Key：看图写故事 + 朗读 + 画背景（必填）
+    ARK_API_KEY           火山方舟 API Key：看图写故事 + 朗读 + 画背景和新角色（必填）
     STORY_MODEL           看图写故事的模型，默认 doubao-seed-2-1-turbo-260628（已关闭深度思考）
     AUDIO_MODEL           朗读的模型，默认 doubao-seed-audio-1-5-261128；填 off 关闭
-    IMAGE_MODEL           画背景的模型，默认 doubao-seedream-5-5-261028；填 off 关闭
+    IMAGE_MODEL           画背景、补画新角色的模型，默认 doubao-seedream-5-5-261028；填 off 关闭
     SPEECH_API_KEY        豆包语音（新版控制台）的 API Key：只用于「听宝宝说话」（可选）
     SPEECH_APP_ID         或者用旧版控制台的 APP ID
     SPEECH_ACCESS_TOKEN   和 Access Token
@@ -189,11 +189,14 @@ function handleApi(req, res, route) {
   }
 
   if (route === '/api/image') {
-    if (!FEAT.image) return fail(req, res, 503, '后台没开画背景（需要 ARK_API_KEY，且 IMAGE_MODEL 不是 off）');
-    return readJSON(req, 64 * 1024).then(function (body) {
+    if (!FEAT.image) return fail(req, res, 503, '后台没开画图（需要 ARK_API_KEY，且 IMAGE_MODEL 不是 off）');
+    return readJSON(req, 4 * 1024 * 1024).then(function (body) {
       var prompt = String(body.prompt || '').slice(0, 1200); if (!prompt) throw new Error('缺少画面描述');
       var size = /^\d{3,4}x\d{3,4}$/.test(body.size || '') ? body.size : '2304x1728';
-      return ark('/images/generations', {model: CFG.imageModel, prompt: prompt, size: size, response_format: 'b64_json', output_format: 'jpeg', watermark: body.watermark !== false}, 180000);
+      var req2 = {model: CFG.imageModel, prompt: prompt, size: size, response_format: 'b64_json', output_format: 'jpeg', watermark: body.watermark !== false};
+      // 补画新角色时带上宝宝的画当参考图，照着它的画风画（只收 3MB 以内的 jpeg/png）
+      if (typeof body.image === 'string' && body.image.length < 3 * 1024 * 1024 && /^data:image\/(jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(body.image)) req2.image = body.image;
+      return ark('/images/generations', req2, 180000);
     }).then(function (r) { send(req, res, r.status, r.text, 'application/json; charset=utf-8'); });
   }
 
@@ -265,7 +268,7 @@ server.listen(CFG.port, function () {
   console.log('宝宝的童话书 · 后台已启动：http://localhost:' + CFG.port);
   console.log('  看图写故事：' + (FEAT.chat ? '✓ ' + CFG.storyModel : '✗ 没配 ARK_API_KEY'));
   console.log('  豆包朗读：  ' + (FEAT.tts ? '✓ ' + CFG.audioModel + '（6 个固定音色 + 自己录的声音）' : '✗ 关闭，朗读会用手机自带的声音'));
-  console.log('  画背景：    ' + (FEAT.image ? '✓ ' + CFG.imageModel : '✗ 关闭'));
+  console.log('  画背景/新角色：' + (FEAT.image ? '✓ ' + CFG.imageModel : '✗ 关闭'));
   console.log('  听宝宝说话：' + (FEAT.asr ? '✓ 豆包语音识别（' + (CFG.spKey ? 'API Key' : 'APP ID + Access Token') + '）' : '✗ 没配（可选），宝宝可以打字'));
   console.log('  访问口令：  ' + (CFG.code ? '已设置' : '没设置（公开部署建议设置 ACCESS_CODE）'));
 });

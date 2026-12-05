@@ -168,7 +168,7 @@ textarea.inp{min-height:86px;resize:none;line-height:1.6}
 .rtitle{flex:1;text-align:center;font-family:var(--kid);font-weight:400;font-size:17px;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
 .book{flex:1;display:flex;flex-direction:column;padding:4px 14px 0;perspective:1600px;min-height:0}
 .page{flex:1;display:flex;flex-direction:column;min-height:0;background:var(--card);border:2px solid var(--ink);border-radius:20px 24px 18px 26px/24px 18px 26px 20px;box-shadow:4px 5px 0 rgba(59,54,49,.92);padding:10px;overflow:hidden}
-.page .stagewrap{box-shadow:none;border-width:1.5px}
+.page .stagewrap{box-shadow:none;border-width:1.5px;width:var(--sw,100%);margin:0 auto}
 .page.flipOut{transform-origin:left center;animation:fo .25s ease-in forwards}
 .page.flipIn{transform-origin:right center;animation:fi .3s ease-out}
 .page.flipOutB{transform-origin:right center;animation:foB .25s ease-in forwards}
@@ -178,8 +178,8 @@ textarea.inp{min-height:86px;resize:none;line-height:1.6}
 @keyframes foB{to{transform:rotateY(70deg);opacity:0}}
 @keyframes fiB{from{transform:rotateY(-55deg);opacity:0}to{transform:none;opacity:1}}
 .pbody{flex:1;display:flex;flex-direction:column;overflow-y:auto;min-height:0;padding:4px 6px 0}
-.pcontent{position:relative;z-index:0;margin:auto 0;padding:16px 8px 2px;--hc:#EDBB4F;--hd:#8A6420;--hl:#F6E2B4;--hl2:#F3D99C}
-.ptext{font-family:var(--kid);font-size:21px;line-height:1.95;letter-spacing:.05em;color:#4A3B30;text-align:left}
+.pcontent{position:relative;z-index:0;margin:auto 0;padding:16px 8px 10px;--k:1;--pt:21px;--ak:16.5px;--lh:1.95;--hc:#EDBB4F;--hd:#8A6420;--hl:#F6E2B4;--hl2:#F3D99C}
+.ptext{font-family:var(--kid);font-size:calc(var(--pt) * var(--k));line-height:var(--lh);letter-spacing:.05em;color:#4A3B30;text-align:left}
 .ptext::after{content:"";display:block;clear:both}
 .ptext .cap{float:left;position:relative;width:1.9em;height:1.9em;margin:.12em .3em 0 0;display:flex;align-items:center;justify-content:center;font-size:1.6em;line-height:1;color:var(--hd);z-index:0}
 .ptext .cap::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--hl2);border-radius:58% 42% 55% 45%/48% 58% 42% 52%;transform:rotate(-8deg)}
@@ -193,11 +193,14 @@ textarea.inp{min-height:86px;resize:none;line-height:1.6}
 .ptext .tx.hl .bb i{animation:bob .6s ease-in-out infinite alternate}
 .ptext .tx.hl .bb i:nth-child(even){animation-delay:.3s}
 @keyframes bob{from{transform:translateY(-3px) rotate(-8deg)}to{transform:translateY(2px) rotate(8deg)}}
-.pnum{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:20px}
-.pnum b{font-family:var(--kid);font-weight:400;font-size:15px;color:var(--ink2);min-width:30px;height:30px;padding:0 6px;display:flex;align-items:center;justify-content:center;background:#fff;border:1.5px solid var(--line);border-radius:52% 48% 50% 46%/48% 52% 46% 50%}
-.pnum svg{width:30px;height:14px;flex:none}
+.pbody.more::after{content:"";position:sticky;bottom:0;display:block;flex:none;height:30px;margin-top:-30px;background:linear-gradient(rgba(251,248,242,0),var(--card));pointer-events:none}
+.pfoot{flex:none;display:flex;align-items:center;justify-content:center;gap:5px;height:40px;padding-top:6px}
+.pfoot i{width:7px;height:7px;flex:none;border-radius:50%;background:#D8CDBD;transition:.25s}
+.pfoot i.on{background:var(--ink);width:18px;border-radius:4px}
+.pfoot b{font-family:var(--kid);font-weight:400;font-size:14px;line-height:1;color:var(--ink2);min-width:27px;height:27px;padding:0 5px;margin:0 2px;flex:none;display:flex;align-items:center;justify-content:center;background:#fff;border:1.5px solid var(--line);border-radius:52% 48% 50% 46%/48% 52% 46% 50%}
+.pfoot svg{width:24px;height:12px;flex:none;margin:0 3px}
 .tip{font-size:12.5px;color:var(--ink3);text-align:center;margin-top:14px}
-.ask{position:relative;margin:38px 2px 0;padding:20px 16px 14px;background:#F1ECFF;border:1.6px solid #6E62B6;border-radius:22px 18px 24px 16px/18px 24px 16px 22px;box-shadow:3px 3px 0 rgba(110,98,182,.25);font-family:var(--kid);font-size:16.5px;line-height:1.7;letter-spacing:.03em;color:#4E4388}
+.ask{position:relative;margin:38px 2px 0;padding:20px 16px 14px;background:#F1ECFF;border:1.6px solid #6E62B6;border-radius:22px 18px 24px 16px/18px 24px 16px 22px;box-shadow:3px 3px 0 rgba(110,98,182,.25);font-family:var(--kid);font-size:calc(var(--ak) * var(--k));line-height:1.7;letter-spacing:.03em;color:#4E4388}
 .ask .atag{position:absolute;left:12px;top:-14px;display:inline-flex;align-items:center;gap:4px;padding:2px 12px 3px 9px;background:#9B8BD8;color:#fff;border:1.6px solid #6E62B6;border-radius:999px;font-size:14px;letter-spacing:.08em;transform:rotate(-3deg);white-space:nowrap}
 .ask .atag svg{width:14px;height:14px}
 .ask .bun{position:absolute;right:14px;top:-39px;width:46px;height:42px;z-index:-1}
@@ -209,9 +212,6 @@ textarea.inp{min-height:86px;resize:none;line-height:1.6}
 .theend{font-family:var(--script);font-style:italic;font-size:40px;text-align:center;margin-top:8px}
 .ending{font-family:var(--kid);font-size:19px;line-height:1.85;letter-spacing:.04em;color:#4A3B30;text-align:center;margin:4px 4px 0}
 .credit{font-size:12.5px;color:var(--ink2);text-align:center;margin-top:8px}
-.pdots{display:flex;gap:6px;justify-content:center;margin-top:auto;padding:12px 0 6px;flex:none}
-.pdots i{width:7px;height:7px;border-radius:50%;background:#D8CDBD;transition:.25s}
-.pdots i.on{background:var(--ink);width:18px;border-radius:4px}
 .rbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px calc(var(--safeB) + 14px)}
 .navbtn{width:56px;height:56px;flex:none;border-radius:50% 46% 52% 48%/48% 52% 46% 54%;border:2.5px solid var(--ink);background:#fff;box-shadow:2px 3px 0 var(--ink);display:grid;place-items:center}
 .navbtn .ic{width:26px;height:26px;stroke-width:2.6}
@@ -265,8 +265,21 @@ textarea.inp{min-height:86px;resize:none;line-height:1.6}
   .pp p.ask{font-size:13pt;color:#5B4FA0;border:1px dashed #9B8BD8;border-radius:8px;padding:3mm 4mm}
   .pp .pn{margin-top:8mm;color:#A99C8E;font-size:11pt}
 }
-@media (min-height:780px){.ptext{font-size:22px;line-height:2}.ask{font-size:17px}.ctitle{font-size:30px}}
-@media (max-height:700px){.ptext{font-size:18.5px;line-height:1.85}.ptext .cap{font-size:1.4em;margin-top:.06em}.pcontent{padding-top:10px}.ask{font-size:15px;margin-top:34px;padding:16px 14px 10px}.pnum{display:none}.ending{font-size:17px;line-height:1.7}.theend{font-size:30px;margin-top:0}.credit{display:none}.ctitle{font-size:24px}.tip{display:none}.cscript{margin-top:6px}.cbtns{gap:8px;margin-top:10px}}
+/* 手机横过来看书：画在左、字在右 */
+@media (orientation:landscape) and (max-height:540px){
+  body.rd #app{max-width:none}
+  body.rd .rtop{padding-top:calc(var(--safeT) + 4px);padding-bottom:2px}
+  body.rd .rbar{padding-top:6px;padding-bottom:calc(var(--safeB) + 6px)}
+  body.rd .page{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;column-gap:14px}
+  body.rd .page .stagewrap{grid-row:1/3;align-self:center;width:calc((100vh - 156px) * 4 / 3) !important;width:calc((100dvh - 156px) * 4 / 3) !important;max-width:60vw}
+  body.rd .pbody{grid-column:2;grid-row:1}
+  body.rd .pfoot{grid-column:2;grid-row:2}
+  body.rd .cscript{margin-top:2px;font-size:15px}body.rd .ctitle{font-size:22px;margin-top:0}body.rd .cauthor{margin-top:2px}
+  body.rd .cbtns{gap:7px;margin-top:6px}body.rd .cbtns .btn{min-height:0;padding-top:9px;padding-bottom:9px}body.rd .tip,body.rd .credit{display:none}
+  body.rd .theend{font-size:24px;margin-top:0;line-height:1.2}body.rd .ending{font-size:15px;line-height:1.55;margin-top:2px}body.rd .cbtns .row2 .btn{padding-top:6px;padding-bottom:6px}
+}
+@media (min-height:780px){.pcontent{--pt:22px;--ak:17px;--lh:2}.ctitle{font-size:30px}}
+@media (max-height:700px){.pcontent{--pt:18.5px;--ak:15px;--lh:1.85;padding-top:10px}.ptext .cap{font-size:1.4em;margin-top:.06em}.ask{margin-top:34px;padding:16px 14px 10px}.pfoot{height:34px;padding-top:4px}.ending{font-size:17px;line-height:1.7}.theend{font-size:30px;margin-top:0}.credit{display:none}.ctitle{font-size:24px}.tip{display:none}.cscript{margin-top:6px}.cbtns{gap:8px;margin-top:10px}}
 </style>
 </head>
 <body>
@@ -421,6 +434,7 @@ textarea.inp{min-height:86px;resize:none;line-height:1.6}
       <div class="page" id="page">
         <div class="stagewrap"><canvas id="readStage"></canvas></div>
         <div class="pbody" id="pbody"></div>
+        <div class="pfoot" id="pfoot"></div>
       </div>
     </div>
     <div class="rbar">
@@ -467,7 +481,6 @@ textarea.inp{min-height:86px;resize:none;line-height:1.6}
     </div>
     <div class="card" id="directBox1">
       <h3>① 看画、写故事<em>必填，填了才能自动看懂画</em></h3>
-      <p style="margin-bottom:12px">用豆包的话，这一把火山方舟 Key 还管朗读和画背景。在火山方舟开通 Seed 2.1 Turbo（写故事）、Seed Audio 1.5（朗读）、Seedream 5.5（画背景，可选）就行。</p>
       <div class="field"><label>用哪家的模型</label>
         <div class="chips" id="provChips">
           <button class="chip" data-act="prov" data-v="doubao">豆包（推荐）</button>
@@ -484,8 +497,14 @@ textarea.inp{min-height:86px;resize:none;line-height:1.6}
       <div class="field"><label>接口地址</label><input class="inp" data-k="base" autocomplete="off" autocapitalize="off" spellcheck="false"><small>一般不用改，选好上面的平台会自动填。</small></div>
       <button class="btn small" data-act="testAI"><svg class="ic"><use href="#i-spark"/></svg>测试一下</button>
     </div>
+    <div class="card" id="directBox2">
+      <h3>听宝宝说话<em>可选：豆包语音识别</em></h3>
+      <p style="margin-bottom:12px">想让宝宝对着手机说「我画的是什么」，在火山引擎「豆包语音」控制台开通「录音文件识别极速版」，填应用的 APP ID 和 Access Token。不填也没关系，可以打字。朗读不用填这里，用的是上面的火山方舟 Key。</p>
+      <div class="field"><label>APP ID</label><input class="inp" data-k="spAppId" placeholder="一串数字" autocomplete="off" inputmode="numeric"></div>
+      <div class="field" style="margin-bottom:0"><label>Access Token</label><input class="inp" type="password" data-k="spToken" placeholder="豆包语音的 Access Token" autocomplete="off"></div>
+    </div>
     <div class="card">
-      <h3>② 豆包朗读<em>Seed Audio 1.5，用 ① 里的火山方舟 Key</em></h3>
+      <h3>豆包朗读<em>Seed Audio 1.5，用上面的火山方舟 Key</em></h3>
       <div class="chips" id="vstyleChips">
         <button class="chip" data-act="vstyle" data-v="mom">温柔妈妈</button>
         <button class="chip" data-act="vstyle" data-v="dad">温暖爸爸</button>
@@ -532,12 +551,6 @@ textarea.inp{min-height:86px;resize:none;line-height:1.6}
         </div>
       </div>
     </div>
-    <div class="card" id="directBox2">
-      <h3>④ 听宝宝说话<em>可选：豆包语音识别</em></h3>
-      <p style="margin-bottom:12px">想让宝宝对着手机说「我画的是什么」，在火山引擎「豆包语音」控制台开通「录音文件识别极速版」，填应用的 APP ID 和 Access Token。不填也没关系，可以打字。朗读不用填这里，用的是上面的火山方舟 Key。</p>
-      <div class="field"><label>APP ID</label><input class="inp" data-k="spAppId" placeholder="一串数字" autocomplete="off" inputmode="numeric"></div>
-      <div class="field" style="margin-bottom:0"><label>Access Token</label><input class="inp" type="password" data-k="spToken" placeholder="豆包语音的 Access Token" autocomplete="off"></div>
-    </div>
     <div class="card">
       <h3>隐私和数据</h3>
       <p>Key、宝宝的画和做好的书都只存在这台设备的浏览器里。宝宝的画只会发给豆包（或你自己的后台），不经过任何其他服务器。</p>
@@ -571,7 +584,7 @@ var KUAILE = [['5','fee3,fef3,ff03-ff04,ff07,ff0a,ff17-ff19,ff1c-ff1d,ff20-ff3a,
   for (var i = 0; i < KUAILE.length; i++) { var f = 'zcool-kuaile-' + KUAILE[i][0] + '-400-normal.woff2'; css += "@font-face{font-family:'ZCOOL KuaiLe';font-style:normal;font-weight:400;font-display:swap;src:url(" + M + f + ") format('woff2'),url(" + J + f + ") format('woff2');unicode-range:U+" + KUAILE[i][1].split(',').join(',U+') + '}'; }
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 })();
-function kidFontLoad(text) { try { if (document.fonts && document.fonts.load) { var p = document.fonts.load('21px "ZCOOL KuaiLe"', text); if (p && p.catch) p.catch(function () {}); } } catch (e) {} }
+function kidFontLoad(text) { try { if (document.fonts && document.fonts.load) { var p = document.fonts.load('21px "ZCOOL KuaiLe"', text); if (p && p.then) p.then(function () { if (SCREEN === 'reader') fitPage(); }, function () {}); } } catch (e) {} }
 var SCN = ['meadow', 'forest', 'garden', 'sky', 'night', 'sea', 'home', 'snow', 'rain', 'rainbow', 'party', 'space'];
 var MOT = ['bounce', 'jump', 'float', 'fly', 'walk', 'sway', 'spin', 'sleep', 'swim', 'wiggle', 'grow'];
 var FXS = ['sparkles', 'hearts', 'bubbles', 'zzz', 'notes', 'petals', 'snow', 'rain', 'confetti', 'stars', 'leaves', 'none'];
@@ -599,6 +612,8 @@ function btn(parent, cls, act, ic, label, extra) {
 }
 function toast(msg, ms) { var t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove('on'); }, ms || 2600); }
 function fmtDate(ts) { var d = new Date(ts); return d.getFullYear() + '.' + (d.getMonth() + 1) + '.' + d.getDate(); }
+/* 带透明的图存起来：支持 WebP 的浏览器（安卓、电脑）存 WebP，小三分之二；iPhone 不支持就还是 PNG */
+function alphaURL(cv) { var u = ''; try { u = cv.toDataURL('image/webp', 0.9); } catch (e) {} return u.indexOf('data:image/webp') === 0 ? u : cv.toDataURL('image/png'); }
 function mkCanvas(w, h) { var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }
 function loadImg(src) { return new Promise(function (res, rej) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { rej(new Error('图片读取失败')); }; im.src = src; }); }
 function fixPal(p) { return (p || []).concat(DEFPAL).slice(0, 4); }
@@ -638,7 +653,8 @@ var DB = (function () {
       return open().then(function (db) {
         if (!db) { memPut(b); return; }
         return new Promise(function (res) {
-          try { var t = db.transaction('books', 'readwrite'); t.objectStore('books').put(b); t.oncomplete = function () { res(); }; t.onerror = function () { memPut(b); res(); }; } catch (e) { memPut(b); res(); }
+          var fail = function () { memPut(b); toast('手机空间不够，这本书没能存进书架（这次还能看）。可以去书架删掉几本旧书', 5000); res(); };
+          try { var t = db.transaction('books', 'readwrite'); t.objectStore('books').put(b); t.oncomplete = function () { res(); }; t.onabort = fail; } catch (e) { fail(); }
         });
       });
     },
@@ -932,14 +948,16 @@ var SCENES = {
     var x = 250; c.save(); c.strokeStyle = '#A39582'; c.lineCap = 'round'; c.lineWidth = 2.4; c.globalAlpha = 0.5;
     while (x < 550) { var len = 8 + r() * 14; c.beginPath(); c.moveTo(x, GY + 14); c.lineTo(x + len, GY + 14); c.stroke(); x += len + 12 + r() * 14; } c.restore();
   },
+  plain: function (c, r, pal) {
+    sparkle(c, 46, 70, 9, pal[0], 0.6); sparkle(c, 762, 96, 8, pal[2], 0.6); sparkle(c, 40, 520, 7, pal[3], 0.6);
+    dotGrid(c, 732, 22, 3, 2, 11, '#A39582'); dotGrid(c, 22, 556, 3, 2, 11, '#A39582');
+  },
   cover: function (c, r, pal) {
     frame(c, r);
     bunting(c, 40, 760, 34, 46, pal.concat(['#F2A9B3']), r);
     flower(c, 70, H - 40, 34, pal[0], r); flower(c, 100, H - 36, 24, pal[2], r); flower(c, 128, H - 38, 18, pal[1], r);
     for (var i = 0; i < 14; i++) { var a = r() * TAU, rr = 250 + r() * 60; sparkle(c, 400 + Math.cos(a) * rr * 1.1, 300 + Math.sin(a) * rr * 0.72, 5 + r() * 7, pal[i % 4], 0.65); }
     dotGrid(c, 64, 120, 3, 3, 11, '#A39582'); dotGrid(c, W - 92, 120, 3, 3, 11, '#A39582');
-    var x = 260; c.save(); c.strokeStyle = '#A39582'; c.lineCap = 'round'; c.lineWidth = 2.4; c.globalAlpha = 0.5;
-    while (x < 540) { var len = 8 + r() * 14; c.beginPath(); c.moveTo(x, GY + 24); c.lineTo(x + len, GY + 24); c.stroke(); x += len + 12 + r() * 14; } c.restore();
   },
   end: function (c, r, pal) {
     frame(c, r);
@@ -1066,6 +1084,7 @@ function hbDefault() { return {x: 400, y: 330, w: 250, h: 250}; }
 function drawHero(c, st, t) {
   var img = st.img; if (!img) { st.hb = hbDefault(); return; }
   var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height; if (!iw || !ih) return;
+  if (st.cover) return drawCoverArt(c, st, t, img, iw, ih);
   var m = st.motion || 'bounce';
   var big = st.cover ? 330 : (m === 'fly' || m === 'swim' || m === 'float' ? 245 : 285);
   var sc = big / Math.max(iw, ih * 1.05), w = iw * sc, h = ih * sc;
@@ -1102,6 +1121,28 @@ function drawHero(c, st, t) {
   } else c.drawImage(img, -w / 2, oy, w, h);
   c.restore();
   st.hb = {x: cx, y: by - h / 2, w: w * Math.abs(sx * face) + 10, h: h * sy};
+}
+
+/* 封面和上传后的预览：整张画按框的大小撑满（留一点呼吸边），只轻轻浮动，不再缩在中间 */
+function drawCoverArt(c, st, t, img, iw, ih) {
+  var inBook = st.scene === 'cover', top = inBook ? 112 : 30, bot = inBook ? (st.paper ? 506 : 530) : (st.paper ? 504 : 534), maxW = inBook ? 650 : 728;
+  var sc = Math.min(maxW / iw, (bot - top) / ih), w = iw * sc, h = ih * sc, cx = 400, cy0 = (top + bot) / 2;
+  var bob = 0, s = 1, sx = 1, sy = 1, rot = 0, wob = 0;
+  if (st.motion === 'grow') { var gg = Math.pow(Math.sin(t * 2.4), 2); s = 1 + gg * 0.03; bob = gg * 4; }
+  else { bob = Math.sin(t * 1.3) * 6; rot = Math.sin(t * 0.9) * 0.016; wob = 1.6; }
+  if (st.boingT != null) { var bt = t - st.boingT; if (bt >= 0 && bt < 0.9) { var bp = bt / 0.9, wv = Math.sin(bp * Math.PI * 4) * 0.05 * (1 - bp); bob += Math.sin(bp * Math.PI) * 26; sx = 1 + wv; sy = 1 - wv; } }
+  var cy = cy0 - bob, k = clamp(1 - bob / 60, 0.55, 1), gy = Math.min(cy0 + h / 2 + 8, H - 18);
+  c.save(); c.globalAlpha = 0.13 * k; c.fillStyle = '#6E6283'; c.beginPath(); c.ellipse(cx, gy, w * 0.3 * k + 12, 9 * k + 3, 0, 0, TAU); c.fill(); c.restore();
+  c.save(); c.translate(cx, cy); c.rotate(rot); c.scale(s * sx, s * sy);
+  if (wob > 0) {
+    var N = 18;
+    for (var i = 0; i < N; i++) {
+      var s0 = i * ih / N, sh = Math.min(ih / N + 1, ih - s0), f = Math.pow(1 - i / N, 1.4), off = Math.sin(t * 4.2 + i * 0.42) * wob * f;
+      c.drawImage(img, 0, s0, iw, sh, -w / 2 + off, -h / 2 + i * h / N, w, h / N + 1);
+    }
+  } else c.drawImage(img, -w / 2, -h / 2, w, h);
+  c.restore();
+  st.hb = {x: cx, y: cy, w: w * s + 10, h: h * s};
 }
 
 var RATE = {sparkles: 4, stars: 3, hearts: 1.6, bubbles: 3, zzz: 0.7, notes: 1.3, petals: 2.2, leaves: 2, snow: 9, rain: 22, confetti: 6, none: 0};
@@ -1203,13 +1244,225 @@ function drawWorld(c, st, t) {
   var f = st.focus || [0, 0, 1000, 1000], fx = ((f[0] + f[2]) / 2000 * iw - dx) * s + W / 2, fy = ((f[1] + f[3]) / 2000 * ih - dy) * s + H / 2;
   st.hb = {x: clamp(fx, 70, W - 70), y: clamp(fy, 70, H - 90), w: clamp((f[2] - f[0]) / 1000 * iw * s, 90, 420), h: clamp((f[3] - f[1]) / 1000 * ih * s, 90, 320)};
 }
+/* ---------- 多演员舞台：画里拆出来的小家伙各自站位、各自动，头顶冒对话框 ---------- */
+var CASTIMG = {};
+var KIDF = '"ZCOOL KuaiLe", "Yuanti SC", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif';
+function heroIdOf(b) {
+  var hn = String(b.hero || ''), cs = b.cast || [];
+  var c = cs.filter(function (x) { return hn && (x.name === hn || hn.indexOf(x.name) >= 0 || x.name.indexOf(hn) >= 0); })[0] || cs.filter(function (x) { return x.kind === 'character'; })[0] || cs[0];
+  return c ? c.id : '';
+}
+function rid(b, id) { var k = 0; while (b.alias && b.alias[id] && k++ < 6) id = b.alias[id]; return id === 'hero' ? heroIdOf(b) : id; }
+function castName(b, id) { var r = rid(b, id), c = (b.cast || []).filter(function (x) { return x.id === r; })[0]; return c ? c.name : (b.hero || '主角'); }
+function loadCast(b) {
+  if (!b || !b.cast || !b.cast.length) return Promise.resolve(null);
+  if (CASTIMG[b.id]) return Promise.resolve(CASTIMG[b.id]);
+  return Promise.all(b.cast.map(function (c) { return loadImg(c.url).then(function (im) { return {img: im, kind: c.kind, rh: c.rh, name: c.name, gnd: !!c.gnd}; }, function () { return null; }); })).then(function (arr) {
+    var map = {}, maxRh = 0.01;
+    arr.forEach(function (o, k) { if (o) { map[b.cast[k].id] = o; if (o.rh) maxRh = Math.max(maxRh, o.rh); } });
+    return (CASTIMG[b.id] = {map: map, maxRh: maxRh, hero: heroIdOf(b)});
+  });
+}
+function resolveActors(b, list, cm) {
+  var out = [], idx = {};
+  (list || []).forEach(function (a) {
+    var id = rid(b, a.id); if (!cm.map[id]) return;
+    if (idx[id] != null) { var o = out[idx[id]]; o.n++; o.x += (a.x - o.x) / o.n; if (a.size === 'l' || (a.size === 'm' && o.size === 's')) o.size = a.size; if (o.act === 'stay' && a.act !== 'stay') o.act = a.act; return; }
+    idx[id] = out.length; out.push({id: id, x: a.x, y: a.y, size: a.size, act: a.act, n: 1});
+  });
+  if (!out.length && cm.map[cm.hero]) out.push({id: cm.hero, x: 50, y: 'ground', size: 'm', act: 'bounce', n: 1});
+  // 同时最多 4 个演员：主角优先，其次是角色
+  if (out.length > 4) { var pri = function (a) { return a.id === cm.hero ? 0 : cm.map[a.id].kind === 'character' ? 1 : 2; }; out = out.map(function (a, k) { a.k0 = k; return a; }).sort(function (p, q) { return pri(p) - pri(q) || p.k0 - q.k0; }).slice(0, 4).sort(function (p, q) { return p.k0 - q.k0; }); }
+  // 地上的角色别挤在一起（布景可以站在后面）
+  var g = out.filter(function (a) { return a.y === 'ground' && cm.map[a.id].kind !== 'scenery'; }).sort(function (p, q) { return p.x - q.x; });
+  for (var i = 1; i < g.length; i++) if (g[i].x - g[i - 1].x < 20) g[i].x = Math.min(92, g[i - 1].x + 20);
+  for (i = g.length - 2; i >= 0; i--) if (g[i + 1].x - g[i].x < 20) g[i].x = Math.max(8, g[i + 1].x - 20);
+  return out;
+}
+function endLineup(b, cm) {
+  var ch = (b.cast || []).filter(function (c) { return c.kind === 'character' && cm.map[c.id]; }).slice(0, 4);
+  if (!ch.length) ch = (b.cast || []).filter(function (c) { return cm.map[c.id]; }).slice(0, 3);
+  var n = ch.length;
+  return ch.map(function (c, k) { return {id: c.id, x: n === 1 ? 50 : 16 + k * 68 / (n - 1), y: 'ground', size: 'm', act: 'bounce', n: 1}; });
+}
+/* 按每个演员真正画出来的宽高排站位：挨得太近就往两边推开，推不开就整体缩小一点，谁也不挡住谁 */
+function actorBox(o, fit) {
+  var th = actorH(o.ci, o.a.size, o.maxRh) * fit; if (o.air) th = Math.min(th, 250 * fit);
+  var sc = Math.min(th / o.ih, 400 * fit / o.iw); o.w = o.iw * sc; o.h = o.ih * sc;
+  var base = o.air ? Math.max(170, o.h / 2 + 34) + o.h / 2 : GY + 6; o.y0 = base - o.h; o.y1 = base;
+}
+function layoutActors(acts, cm) {
+  var L = [];
+  acts.forEach(function (a) { var ci = cm.map[a.id], im = ci && ci.img, iw = im && (im.naturalWidth || im.width), ih = im && (im.naturalHeight || im.height); if (iw && ih) L.push({a: a, ci: ci, iw: iw, ih: ih, maxRh: cm.maxRh, air: a.y === 'air', scen: ci.kind === 'scenery'}); });
+  if (!L.length) return;
+  var fit = 1, mv = L.filter(function (o) { return !o.scen; }), i, j, it, worst;
+  var clampX = function (o) { o.cx = o.w > W - 28 ? W / 2 : clamp(o.cx, o.w / 2 + 14, W - o.w / 2 - 14); };
+  for (var round = 0; round < 7; round++) {
+    L.forEach(function (o) { actorBox(o, fit); o.cx = 50 + o.a.x / 100 * 700; clampX(o); });
+    for (it = 0; it < 80; it++) {
+      var moved = false;
+      for (i = 0; i < mv.length; i++) for (j = i + 1; j < mv.length; j++) {
+        var A = mv[i], B = mv[j], vo = Math.min(A.y1, B.y1) - Math.max(A.y0, B.y0); if (vo < 0.25 * Math.min(A.h, B.h)) continue;
+        var need = (A.w + B.w) / 2 + 14 - Math.abs(A.cx - B.cx); if (need <= 0.5) continue;
+        var dir = A.cx < B.cx || (A.cx === B.cx && i < j) ? -1 : 1; A.cx += dir * need / 2; B.cx -= dir * need / 2; clampX(A); clampX(B); moved = true;
+      }
+      if (!moved) break;
+    }
+    worst = 0;
+    for (i = 0; i < mv.length; i++) for (j = i + 1; j < mv.length; j++) { var P = mv[i], Q = mv[j]; if (Math.min(P.y1, Q.y1) - Math.max(P.y0, Q.y0) < 0.25 * Math.min(P.h, Q.h)) continue; worst = Math.max(worst, (P.w + Q.w) / 2 - Math.abs(P.cx - Q.cx)); }
+    if (worst <= 6) break;
+    fit *= 0.88;
+  }
+  // 布景（城堡、大树）也挪到最不挡人的地方；只挪布景，不为它把角色缩小
+  L.forEach(function (S) {
+    if (!S.scen || S.ci.gnd) return;
+    var lo = S.w / 2 + 14, hi = W - S.w / 2 - 14, x0 = S.cx, bx = S.cx, bc = 1e9;
+    if (hi <= lo) return;
+    for (var x = lo; x <= hi + 0.1; x += 8) {
+      var cost = Math.abs(x - x0) * 0.05;
+      mv.forEach(function (C) { if (Math.min(S.y1, C.y1) - Math.max(S.y0, C.y0) < 0.25 * Math.min(S.h, C.h)) return; cost += Math.max(0, (S.w + C.w) / 2 + 10 - Math.abs(x - C.cx)); });
+      if (cost < bc) { bc = cost; bx = x; }
+    }
+    S.cx = bx;
+  });
+  L.forEach(function (o) { o.a.x = (o.cx - 50) / 7; o.a.fit = fit; o.a.h0 = o.h; });
+}
+function easeBack(x) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+function actorH(ci, size, maxRh) {
+  var b = ci.rh ? 330 * Math.pow(ci.rh / maxRh, 0.7) : ci.kind === 'scenery' ? 320 : ci.kind === 'prop' ? 120 : 250;
+  b *= size === 's' ? 0.75 : size === 'l' ? 1.2 : 1;
+  return clamp(b, 64, 360);
+}
+function drawActor(c, st, a, ci, t, lt, k) {
+  var img = ci.img, iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height; if (!iw || !ih) return null;
+  var fit = a.fit || 1, air = a.y === 'air', th = actorH(ci, a.size, st.castMap.maxRh) * fit; if (air) th = Math.min(th, 250 * fit);   // 天上的演员整只都要在画面里
+  var sc = Math.min(th / ih, 400 * fit / iw), w = iw * sc, h = ih * sc;
+  var tx = 50 + a.x / 100 * 700, scen = ci.kind === 'scenery', ph = t + k * 1.37, m = a.act || 'stay';
+  if (ci.gnd) return drawGroundStrip(c, img, iw, ih, lt, k);   // 草地、地面这种扁扁的布景：铺在画面底下，大家站在上面
+  var cx = tx, base = air ? Math.max(170, h / 2 + 34) + h / 2 : GY + 6, lift = 0, sx = 1, sy = 1, rot = 0, wob = scen ? 0 : 1.6, face = 1, q, e;
+  if (m === 'walk' && lt < 1.8) {
+    e = clamp(lt / 1.8, 0, 1); var from = tx < 400 ? -w * 0.6 : W + w * 0.6;
+    cx = from + (tx - from) * (1 - Math.pow(1 - e, 2.2)); lift = Math.abs(Math.sin(lt * 8)) * 16; rot = Math.sin(lt * 8) * 0.08;
+  } else switch (m) {
+    case 'walk': lift = Math.abs(Math.sin(ph * 2.6)) * 5; rot = Math.sin(ph * 2.6) * 0.035; break;
+    case 'stay': sy = 1 + Math.sin(ph * 2) * (scen ? 0.006 : 0.02); sx = 1 - Math.sin(ph * 2) * (scen ? 0.003 : 0.01); break;
+    case 'bounce': q = (ph * 0.95) % 1; lift = 4 * 46 * q * (1 - q); e = Math.max(0, 1 - lift / 14); sx = 1 + 0.07 * e - 0.02 * (1 - e); sy = 1 - 0.07 * e + 0.03 * (1 - e); break;
+    case 'jump': q = (ph * 0.62) % 1; lift = 4 * 95 * q * (1 - q); e = Math.max(0, 1 - lift / 16); sx = 1 + 0.09 * e - 0.03 * (1 - e); sy = 1 - 0.09 * e + 0.04 * (1 - e); rot = Math.sin(q * TAU) * 0.06; break;
+    case 'float': lift = (air ? 0 : 36) + Math.sin(ph * 1.3) * 14; rot = Math.sin(ph * 0.9) * 0.05; break;
+    case 'fly': cx = tx + Math.sin(ph * 0.7) * 70; lift = (air ? 0 : 110) + Math.sin(ph * 1.6) * 22; rot = Math.cos(ph * 0.7) * 0.09; break;
+    case 'spin': face = Math.cos(ph * 2.1); if (Math.abs(face) < 0.1) face = face < 0 ? -0.1 : 0.1; lift = Math.abs(Math.sin(ph * 2.1)) * 14; break;
+    case 'sleep': rot = -0.12; sy = 1 + Math.sin(ph * 1.5) * 0.03; break;
+    case 'wiggle': e = Math.max(0, Math.sin(ph * 0.9)); rot = Math.sin(ph * 15) * 0.06 * e; lift = e * 4; break;
+    case 'grow': e = Math.pow(Math.sin(ph * 2.4), 2); sx = sy = 1 + e * 0.08; lift = e * 8; break;
+    case 'sway': rot = Math.sin(ph * 2.2) * 0.1; lift = Math.abs(Math.sin(ph * 2.2)) * 5; break;
+  }
+  var pop = 1;
+  if (m !== 'walk') { e = clamp((lt - k * 0.14) / 0.5, 0, 1); if (e <= 0) return null; pop = e >= 1 ? 1 : 0.55 + 0.45 * easeBack(e); }
+  var bt0 = st.boing && st.boing[a.id];
+  if (bt0 != null) { var bt = t - bt0; if (bt >= 0 && bt < 0.9) { var bp = bt / 0.9, wv = Math.sin(bp * Math.PI * 4) * 0.1 * (1 - bp); lift += Math.sin(bp * Math.PI) * 70; sx *= 1 + wv; sy *= 1 - wv; } }
+  sx *= pop; sy *= pop;
+  if (!air && !scen) { var kk = clamp(1 - lift / 300, 0.25, 1); c.save(); c.globalAlpha = 0.15 * kk; c.fillStyle = '#6E6283'; c.beginPath(); c.ellipse(cx, GY + 12, w * 0.32 * kk + 8, 9 * kk + 3, 0, 0, TAU); c.fill(); c.restore(); }
+  var by = base - lift;
+  c.save(); c.translate(cx, by - h / 2); c.rotate(rot); c.scale(sx * face, sy);
+  if (wob > 0) {
+    var N = 14;
+    for (var i = 0; i < N; i++) { var s0 = i * ih / N, sh = Math.min(ih / N + 1, ih - s0), f = Math.pow(1 - i / N, 1.4), off = Math.sin(t * 4.2 + i * 0.42 + k) * wob * f; c.drawImage(img, 0, s0, iw, sh, -w / 2 + off, -h / 2 + i * h / N, w, h / N + 1); }
+  } else c.drawImage(img, -w / 2, -h / 2, w, h);
+  c.restore();
+  return {x: cx, y: by - h / 2, w: w * Math.abs(sx * face) + 10, h: h * sy};
+}
+function drawGroundStrip(c, img, iw, ih, lt, k) {
+  var w = W - 16, h = w * ih / iw; if (h > 200) { h = 200; w = h * iw / ih; }
+  var e = clamp((lt - k * 0.14) / 0.5, 0, 1); if (e <= 0) return null;
+  var bot = Math.min(H - 4, GY + 6 + h * 0.55), y = bot - h + (1 - e) * 24;
+  c.save(); c.globalAlpha = e; c.drawImage(img, (W - w) / 2, y, w, h); c.restore();
+  return {x: W / 2, y: y + h / 2, w: w, h: h};
+}
+function drawActors(c, st, t) {
+  if (st.t0 == null) st.t0 = st.prewarm ? t - 30 : t;
+  var lt = t - st.t0, hits = {}, cm = st.castMap;
+  var order = st.actors.map(function (a, k) { return {a: a, k: k, ci: cm.map[a.id]}; }).filter(function (o) { return o.ci; });
+  var layer = function (o) { return o.ci.kind !== 'scenery' ? 2 : o.ci.gnd ? 0 : 1; };
+  order.sort(function (p, q) { return layer(p) - layer(q) || (q.a.h0 || 0) - (p.a.h0 || 0) || p.k - q.k; });   // 地面最底下，布景其次；角色里大的站后面，小的站前面
+  order.forEach(function (o) { var r = drawActor(c, st, o.a, o.ci, t, lt, o.k); if (r) { r.id = o.a.id; r.kind = o.ci.kind; hits[o.a.id] = r; } });
+  st.hits = hits; st.order = order.map(function (o) { return o.a.id; });
+  var hero = hits[st.heroId]; if (!hero) for (var i = order.length - 1; i >= 0; i--) if (hits[order[i].a.id]) { hero = hits[order[i].a.id]; break; }
+  if (!st.hbLock || st.hbLock < t) st.hb = hero || hbDefault();
+}
+var NO_HEAD = '，。！？、；：”’）」』》…!?,.;:)~～';
+function wrapLines(c, text, maxW) {
+  var total = c.measureText(text).width; if (total <= maxW) return [text];
+  var n = Math.min(3, Math.ceil(total / maxW)), target = total / n + 8, lines = [], line = '';
+  for (var i = 0; i < text.length; i++) {
+    var ch = text.charAt(i), t2 = line + ch;
+    // 标点不放在行首：跟着上一行
+    if (line && c.measureText(t2).width > target && lines.length < n - 1 && NO_HEAD.indexOf(ch) < 0) { lines.push(line); line = ch; } else line = t2;
+  }
+  if (line) lines.push(line); return lines.slice(0, 3);
+}
+function layBubbles(c, st) {
+  var out = [];
+  st.talk.forEach(function (tk, i) {
+    var sp = st.hits ? st.hits[tk.who] : st.hb, free = !sp;   // 说话的角色不在台上：不带尾巴，放右上角
+    if (free) sp = {x: W - 200, y: 170, w: 0, h: 0};
+    out.push({tk: tk, i: i, sp: sp, free: free, headY: sp.y - sp.h / 2});
+  });
+  function size(o, maxW) { o.lines = wrapLines(c, o.tk.say, maxW); var lw = 0; o.lines.forEach(function (l) { lw = Math.max(lw, c.measureText(l).width); }); o.w = lw + 46; o.h = o.lines.length * 46 + 28; }
+  function place(o) {
+    o.x = clamp(o.sp.x - o.w / 2, 14, W - o.w - 14); o.y = Math.max(12, o.headY - o.h - 34);
+    // 个子高、头顶放不下：放到头的侧边，别盖住脸
+    if (!o.free && o.headY - o.h - 34 < 12) { var rx = o.sp.x + 46, lx = o.sp.x - 46 - o.w; o.x = rx + o.w <= W - 14 ? rx : lx >= 14 ? lx : o.x; o.y = 12; }
+  }
+  out.forEach(function (o) { size(o, 330); place(o); });
+  if (out.length === 2) {
+    var A = out[0], B = out[1];
+    if (A.x < B.x + B.w + 10 && A.x + A.w + 10 > B.x && A.y < B.y + B.h + 10 && A.y + A.h + 10 > B.y) {
+      var L = A.sp.x <= B.sp.x ? A : B, Rb = L === A ? B : A;
+      if (L.w + Rb.w + 40 > W) { size(L, 250); size(Rb, 250); }
+      L.x = clamp(Math.min(L.sp.x - L.w / 2, W / 2 - L.w - 6), 14, W - L.w - 14); L.y = Math.max(12, L.headY - L.h - 34);
+      Rb.x = clamp(Math.max(Rb.sp.x - Rb.w / 2, W / 2 + 6), 14, W - Rb.w - 14); Rb.y = Math.max(12, Rb.headY - Rb.h - 34);
+      if (L.x + L.w + 8 > Rb.x) Rb.y = Math.max(Rb.y, L.y + L.h + 14);
+    }
+  }
+  out.forEach(function (o) { if (o.y + o.h > H - 14) o.y = H - o.h - 14; });
+  return out;
+}
+function drawBubbles(c, st, t) {
+  var talk = st.talk; if (!talk || !talk.length) return;
+  if (st.t0 == null) st.t0 = st.prewarm ? t - 30 : t;
+  var lt = t - st.t0;
+  c.save(); c.font = '36px ' + KIDF; c.textBaseline = 'middle'; c.textAlign = 'center';
+  layBubbles(c, st).forEach(function (o) {
+    var e = clamp((lt - 0.9 - o.i * 1.6) / 0.35, 0, 1); if (e <= 0) return;
+    var bx = o.x, by = o.y, bw = o.w, bh = o.h, sp = o.sp, headY = o.headY;
+    var tipX = clamp(sp.x, bx + 30, bx + bw - 30), tipTo = o.free ? {x: tipX, y: by + bh} : {x: tipX + clamp(sp.x - tipX, -40, 40) * 0.6, y: Math.min(by + bh + 30, Math.max(by + bh + 14, headY - 6))};
+    var sc2 = e >= 1 ? 1 : 0.5 + 0.5 * easeBack(e);
+    c.save(); c.translate(tipX, by + bh); c.scale(sc2, sc2); c.translate(-tipX, -(by + bh));
+    function shape(ox, oy, j) {
+      var x0 = bx + ox, y0 = by + oy, r0 = 24;
+      c.beginPath(); c.moveTo(x0 + r0, y0 + j); c.lineTo(x0 + bw - r0, y0 - j); c.quadraticCurveTo(x0 + bw, y0, x0 + bw + j, y0 + r0);
+      c.lineTo(x0 + bw - j, y0 + bh - r0); c.quadraticCurveTo(x0 + bw, y0 + bh, x0 + bw - r0, y0 + bh + j);
+      c.lineTo(tipX + 14 + ox, y0 + bh); c.lineTo(tipTo.x + ox, tipTo.y + oy); c.lineTo(tipX - 12 + ox, y0 + bh);
+      c.lineTo(x0 + r0, y0 + bh - j); c.quadraticCurveTo(x0, y0 + bh, x0 + j, y0 + bh - r0); c.lineTo(x0 - j, y0 + r0); c.quadraticCurveTo(x0, y0, x0 + r0, y0 + j); c.closePath();
+    }
+    c.fillStyle = 'rgba(59,54,49,.16)'; shape(5, 6, 0); c.fill();
+    c.fillStyle = '#FFFFFF'; shape(0, 0, 0); c.fill();
+    c.lineJoin = 'round'; c.strokeStyle = '#3B3631'; c.lineWidth = 3.2; shape(0, 0, 0); c.stroke();
+    c.globalAlpha = 0.35; c.lineWidth = 1.6; shape(1.2, -0.8, 1.2); c.stroke(); c.globalAlpha = 1;
+    c.fillStyle = '#3B3631';
+    o.lines.forEach(function (l, li) { c.fillText(l, bx + bw / 2, by + 14 + 23 + li * 46); });
+    c.restore();
+  });
+  c.restore();
+}
 function renderStage(c, st, t, dt) {
   if (st.world) drawWorld(c, st, t);
   else if (st.bgImg) drawBg(c, st.bgImg); else c.drawImage(sceneCanvas(st.scene || 'blank', st.seed || 1, fixPal(st.pal)), 0, 0, W, H);
   if (st.prewarm && !st.warmed) { st.warmed = true; if (!st.world) st.hb = hbDefault(); for (var i = 0; i < 70; i++) stepParts(st, 1 / 25); }
-  if (!st.world) drawHero(c, st, t);
+  if (!st.world) { if (st.actors) drawActors(c, st, t); else drawHero(c, st, t); }
   if (dt > 0) stepParts(st, dt);
   drawParts(c, st);
+  drawBubbles(c, st, t);
   drawTag(c, st);
 }
 
@@ -1238,6 +1491,12 @@ Stage.prototype.frame = function (now) {
 Stage.prototype.tap = function (x, y) {
   var rc = this.cv.getBoundingClientRect(), lx = (x - rc.left) / rc.width * W, ly = (y - rc.top) / rc.height * H, hb = this.st.hb;
   if (this.st.world) { this.st.hb = {x: lx, y: ly, w: 120, h: 120}; burst(this.st); Sfx.boing(); return; }
+  if (this.st.hits) {
+    var ord = (this.st.order || []).slice().reverse(), hit = null;
+    for (var i = 0; i < ord.length; i++) { var r = this.st.hits[ord[i]]; if (r && Math.abs(lx - r.x) < r.w / 2 + 16 && Math.abs(ly - r.y) < r.h / 2 + 16) { hit = r; break; } }
+    if (hit) { this.st.boing = this.st.boing || {}; this.st.boing[hit.id] = this.time(); this.st.hb = hit; this.st.hbLock = this.time() + 1; burst(this.st); Sfx.boing(); }
+    return;
+  }
   if (hb && Math.abs(lx - hb.x) < hb.w / 2 + 30 && Math.abs(ly - hb.y) < hb.h / 2 + 30) { this.st.boingT = this.time(); burst(this.st); Sfx.boing(); }
 };
 
@@ -1307,7 +1566,30 @@ function flatten(src) {
   x.putImageData(id, 0, 0);
   return c;
 }
+function pastelPatches(d, a, w, h, TH, stk) {
+  var n = w * h, seen = new Uint8Array(n), top = 0, i, opq = 0;
+  var strong = function (k) { var k4 = k * 4, r = d[k4], g = d[k4 + 1], b = d[k4 + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b); return Math.max(236 - (r * 0.3 + g * 0.59 + b * 0.11), (mx - mn) * 1.5 - 16) > 48; };
+  var push = function (q) { if (!seen[q] && !(a[q] >= TH && strong(q))) { seen[q] = 1; stk[top++] = q; } };
+  for (i = 0; i < w; i++) { push(i); push((h - 1) * w + i); }
+  for (i = 0; i < h; i++) { push(i * w); push(i * w + w - 1); }
+  while (top) { var q = stk[--top], qx = q % w; if (qx > 0) push(q - 1); if (qx < w - 1) push(q + 1); if (q >= w) push(q - w); if (q < n - w) push(q + w); }
+  var strongN = 0; for (i = 0; i < n; i++) if (a[i] >= TH) { opq++; if (seen[i] !== 1) strongN++; }
+  var rm = new Uint8Array(n), lst = new Int32Array(n), removed = 0, minR = Math.max(80, n * 0.0015);
+  for (i = 0; i < n; i++) {
+    if (seen[i] !== 1 || a[i] < TH) continue;
+    var cnt = 0, h0 = 0, bx0 = w, by0 = h, bx1 = 0, by1 = 0; top = 0; stk[top++] = i; seen[i] = 2;
+    while (top) {
+      var p = stk[--top], px = p % w, py = (p / w) | 0; lst[cnt++] = p;
+      if (px < bx0) bx0 = px; if (px > bx1) bx1 = px; if (py < by0) by0 = py; if (py > by1) by1 = py;
+      var nb = [px > 0 ? p - 1 : -1, px < w - 1 ? p + 1 : -1, p >= w ? p - w : -1, p < n - w ? p + w : -1];
+      for (var z = 0; z < 4; z++) { var nz = nb[z]; if (nz >= 0 && seen[nz] === 1 && a[nz] >= TH) { seen[nz] = 2; stk[top++] = nz; } }
+    }
+    if (cnt >= minR && cnt / ((bx1 - bx0 + 1) * (by1 - by0 + 1)) >= 0.22) { for (h0 = 0; h0 < cnt; h0++) rm[lst[h0]] = 1; removed += cnt; }
+  }
+  return removed && removed < opq * 0.75 && strongN > n * 0.004 ? rm : null;
+}
 function cutout(src) {
+  cutout.full = null;
   var w = src.width, h = src.height, x = src.getContext('2d'), id = x.getImageData(0, 0, w, h), d = id.data, n = w * h, a = new Uint8Array(n), i;
   for (i = 0; i < n; i++) { var r = d[i * 4], g = d[i * 4 + 1], b = d[i * 4 + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b), L = r * 0.3 + g * 0.59 + b * 0.11, ink = Math.max(236 - L, (mx - mn) * 1.5 - 16); a[i] = clamp((ink - 8) / 30, 0, 1) * 255; }
   var TH = 100, out = new Uint8Array(n), stk = new Int32Array(n), top = 0;
@@ -1320,6 +1602,9 @@ function cutout(src) {
   for (i = 0; i < n; i++) {
     if (!out[i] && a[i] < TH && fillHoles) { a[i] = 255; d[i * 4] = d[i * 4] * 0.4 + 153; d[i * 4 + 1] = d[i * 4 + 1] * 0.4 + 151.8; d[i * 4 + 2] = d[i * 4 + 2] * 0.4 + 148.2; }
   }
+  // 没被实线圈住的浅色纸片（拍照阴影、蹭上的浅色、被淡淡的印子围住后补白的地方）：从纸边沿着「不是实打实颜色」的地方走进去，碰到成团的浅色就去掉；
+  // 被黑线圈住的白脸、白肚皮不会被走到，留着；细细的浅色线条不成团，也留着；万一要删的太多（整张都是铅笔淡画），就不删。先删再分块，免得阴影把纸角和画连成一块
+  var rm = pastelPatches(d, a, w, h, TH, stk); if (rm) for (i = 0; i < n; i++) if (rm[i]) a[i] = 0;
   // 去掉小污点：只保留够大的连通块
   var lab = new Int32Array(n), sizes = [0], boxes = [null], cur = 0;
   for (i = 0; i < n; i++) {
@@ -1355,6 +1640,7 @@ function cutout(src) {
   if (x1 < 0 || total < n * 0.004) return null;
   if ((x1 - x0) * (y1 - y0) > n * 0.96 && total > n * 0.8) return null;
   var tmp = mkCanvas(w, h); tmp.getContext('2d').putImageData(id, 0, 0);
+  cutout.full = tmp;
   var pad = 6; x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(w - 1, x1 + pad); y1 = Math.min(h - 1, y1 + pad);
   var cw = x1 - x0 + 1, ch = y1 - y0 + 1, s = Math.min(1, 900 / Math.max(cw, ch)), cut = mkCanvas(cw * s, ch * s), cx2 = cut.getContext('2d');
   cx2.imageSmoothingEnabled = true; cx2.drawImage(tmp, x0, y0, cw, ch, 0, 0, cut.width, cut.height);
@@ -1602,12 +1888,11 @@ function ttsURL(text) {
   return TTSUP[ck];
 }
 function cleanSpeech(t) { return String(t || '').replace(/[“”"「」『』]/g, ''); }
-/* 打开书后，在后台把每一页的朗读先准备好（豆包每页要十几秒） */
-function prefetchSpeech(b) {
-  if (!ttsOn()) return;
-  var list = [], i, n = b.pages.length; for (i = 0; i <= n + 1; i++) list.push(cleanSpeech(speechFor(b, i)));
-  var k = 0; function next() { if (k >= list.length || R.book !== b) return; var t = list[k++]; ttsURL(t).then(next, next); }
-  next(); next();
+/* 提前准备朗读（豆包每页要十几秒）：打开书只备封面和第 1 页；开始读了，读到哪页就备后面两页。只翻着看不听，就不花钱 */
+function prefetchSpeech(b, from, cnt) {
+  if (!ttsOn() || !b) return;
+  var last = b.pages.length + 1;
+  for (var i = from; i < from + cnt && i <= last; i++) (function (t) { setTimeout(function () { if (R.book === b) ttsURL(t).catch(function () {}); }, 0); })(cleanSpeech(speechFor(b, i)));
 }
 function ttsBuffer(text) {
   var sp = speakerId(), rate = parseInt(S.speed, 10) || 0, ck = sp + '|' + rate + '|' + text, p;
@@ -1678,14 +1963,14 @@ function encodeWav(data, inRate, outRate) {
 function storySys() {
   return [
     '你是一位专门给中国小朋友写绘本的童话作家，也是一位懂幼儿心理的幼儿园老师。',
-    '用户会给你一张小朋友自己画的画（照片）。请先认真看懂画里画的是什么，再以画里的形象为主角，写一本温暖可爱的小童话书。',
+    '用户会给你一张小朋友自己画的画（照片）。请先认真看懂画里画的是什么，把画里的人物和东西当成「演员」，像导演一样一页一页排戏，写一本温暖可爱的小童话书。',
     '',
     '【看画】小朋友的画常常不太像，请大胆又善意地猜，用画里真实的颜色、形状、数量来描述。实在看不出，就把它想象成一个有魔法的小东西（比如一团会变形的彩色云朵），并把 sure 设得低一些。',
     '如果用户给了「宝宝自己说」的内容，一定以宝宝说的为准，哪怕和画看起来不一样。',
     '',
     '【先判断画的类型 kind】',
-    '- character：画的主要是一个或两三个形象，比如一只小猫、一个人、一辆车、一朵花。',
-    '- scene：画的是一整幅场景，比如城市、街道、一排房子、公园、海边、风景，里面有很多东西。',
+    '- character：画里有一个或几个能单独拿出来的角色或东西（人、动物、车、花……），哪怕旁边还画了城堡、房子、太阳、花草，也算 character。大多数画都是这种。',
+    '- scene：整张纸画满了一个地方（城市、街道、一排连在一起的房子、风景），东西又多又挤、连成一片，没有特别突出的角色。',
     '',
     '【如果是 scene（场景画）】这幅画就是故事发生的地方，千万不要把整幅画当成一个角色飞来飞去。',
     '- 从画里挑一个小东西当主角（比如画里的小飞机、小鸟、红房子里的小朋友），或者给这里编一位小居民。不要用宝宝的名字当主角。',
@@ -1693,7 +1978,13 @@ function storySys() {
     '- 每一页讲画里一个具体的地方或东西，并用 focus 标出它在画里的位置：[x1,y1,x2,y2]，坐标用 0-1000 表示（左上角 0,0，右下角 1000,1000），框住这一页讲到的东西，框不要太小。',
     '- 第 1 页先带宝宝看看整个地方，focus 用 [0,0,1000,1000]；后面每页去画里不同的地方；最后一页回到整幅画。',
     '- hero 写主角的名字，see 写这幅场景里有什么。',
-    '【如果是 character】主角就是画里的形象，每页 focus 都填 [0,0,1000,1000]。',
+    '【如果是 character：把画拆成演员，每页排一场戏】',
+    '- cast：列出画里每一个能单独拿出来的东西（人物、动物、城堡、房子、树、花、爱心、太阳等，装饰性的小点小星星不算），最多 8 个。每个给：id（a、b、c…）、name（中文名，2-5个字）、kind（character=会说话会动的角色，prop=小道具，scenery=城堡房子树这类布景）、box 位置框 [x1,y1,x2,y2]（0-1000，左上 0,0，右下 1000,1000，刚好包住它）。线条连在一起、属于同一个东西的部分算一个（比如连在一起的三座塔楼就是一个城堡）。',
+    '- newcast：故事里需要、但画里没有的新角色或道具，最多 3 个，可以是空数组 []。每个给 id（n1、n2、n3）、name、kind、look（一句话说它长什么样：颜色、形状，方便照着宝宝的画风画出来）。只在故事真的需要时才加。',
+    '- 每一页写 actors：这一页上场的演员，1-4 个，用 cast 或 newcast 的 id。每个演员给：x 横向位置 0-100（0 最左、100 最右，两个演员 x 至少差 22，别挤在一起），y（ground 站在地上，air 在天上，比如鸟、太阳、爱心、飞着的东西），size（s 小、m 中、l 大，城堡房子这类布景一般用 l），act 动作：stay 站着、walk 从旁边走进来、bounce 蹦蹦跳、jump 高高跳起、float 飘起来、fly 飞、spin 转圈、sleep 睡觉、wiggle 害羞扭扭、grow 开心变大、sway 跳舞摇摆。布景一般用 stay。',
+    '- 主角大多数页都要上场；演员们要互相发生关系：遇见、说话、一起玩、帮忙。',
+    '- 每一页写 talk：对话框，0-2 句，who 写说话演员的 id（只有 character 能说话），say 是他说的话，每句不超过 14 个字，口语、可爱。text 是旁白，不要重复对话的原话。',
+    '- 每页 focus 填 [0,0,1000,1000]。',
     '',
     '【写故事】',
     '- 要提到画里真实出现的颜色、形状和数量，让宝宝一听就知道讲的是自己的画。',
@@ -1705,13 +1996,14 @@ function storySys() {
     '',
     '【每页的画面】从下面的英文选项里选：',
     'scene 场景: meadow 草地, forest 森林, garden 花园, sky 天空, night 夜晚, sea 海底, home 家门口, snow 雪地, rain 下雨, rainbow 彩虹, party 派对, space 太空',
-    'motion 主角怎么动: bounce 蹦蹦跳, jump 高高跳起, float 飘起来, fly 飞, walk 走路, sway 跳舞摇摆, spin 转圈, sleep 睡觉, swim 游泳, wiggle 害羞扭扭, grow 开心变大',
+    'motion（场景画用不到，随便填一个）: bounce, jump, float, fly, walk, sway, spin, sleep, swim, wiggle, grow',
     'fx 小特效: sparkles 闪光, hearts 爱心, bubbles 泡泡, zzz 睡觉的Z, notes 音符, petals 花瓣, snow 雪花, rain 雨点, confetti 彩纸, stars 星星, leaves 落叶, none 无',
     'tag：一个可爱的英文小短语（2-3个单词，比如 Magic Jump! / Little Wings / Hello Moon），会用手写体写在画面角落。',
-    'bg：一句话描述这一页的背景画面（不要出现主角、人物、动物和文字），用来生成背景插画。',
+    'bg：一句话描述这一页的背景画面（只写地方和天气，不要出现人物、动物、城堡等演员，不要文字），用来生成背景插画。',
     '',
     '【只输出 JSON，不要任何其他文字，不要 markdown】格式：',
-    '{"kind":"character","see":"一句话说出画里画了什么，给爸妈确认用","sure":0.8,"hero":"主角名字，2-4个字，可爱好记","title":"书名，不超过12个字","pages":[{"text":"这一页的故事","focus":[0,0,1000,1000],"scene":"meadow","motion":"bounce","fx":"sparkles","tag":"Hop Hop!","ask":"","bg":"开满小黄花的草地，远处有两棵小树"}],"ending":"最后一句温暖的话，可以对宝宝说"}'
+    '{"kind":"character","see":"一句话说出画里画了什么，给爸妈确认用","sure":0.8,"hero":"主角名字，2-4个字，可爱好记","title":"书名，不超过12个字","cast":[{"id":"a","name":"公主","kind":"character","box":[20,100,520,930]},{"id":"b","name":"城堡","kind":"scenery","box":[450,120,960,800]}],"newcast":[{"id":"n1","name":"小绿龙","kind":"character","look":"一条圆滚滚的绿色小龙，白肚皮"}],"pages":[{"text":"这一页的旁白","focus":[0,0,1000,1000],"actors":[{"id":"b","x":75,"y":"ground","size":"l","act":"stay"},{"id":"a","x":30,"y":"ground","size":"m","act":"walk"}],"talk":[{"who":"a","say":"城堡，我来啦！"}],"scene":"meadow","motion":"bounce","fx":"sparkles","tag":"Hop Hop!","ask":"","bg":"开满小黄花的草地，远处有两棵小树"}],"ending":"最后一句温暖的话，可以对宝宝说"}',
+    '（scene 场景画不用写 cast、newcast、actors；但 talk 大多数页要写 1 句：让这一页镜头里的小动物、小人或者东西开口说话，who 填 "hero"，再加 name 写说话的是谁，比如 {"who":"hero","name":"小松鼠","say":"欢迎来我家玩！"}。）'
   ].join('\n');
 }
 function storyUser(o) {
@@ -1724,7 +2016,23 @@ function parseJSON(t) {
   var s = String(t || '').replace(/\x60{3}(?:json)?/gi, '').trim(), i = s.indexOf('{'), j = s.lastIndexOf('}');
   if (i < 0 || j <= i) throw new Error('AI 没有按格式回答，再试一次吧');
   var body = s.slice(i, j + 1);
-  try { return JSON.parse(body); } catch (e) { try { return JSON.parse(body.replace(/,\s*([}\]])/g, '$1')); } catch (e2) { throw new Error('AI 回答的格式有点乱，再试一次吧'); } }
+  try { return JSON.parse(body); } catch (e) { try { return JSON.parse(repairJSON(body)); } catch (e2) { throw new Error('AI 回答的格式有点乱，再试一次吧'); } }
+}
+/* 豆包偶尔漏个逗号（比如 [675,45,968 785]）、多个逗号、两个对象之间没逗号：常见的小毛病先自己修 */
+function repairJSON(b) {
+  return b.replace(/\[[\d\s,.\-]+\]/g, function (m) { return m.replace(/(\d)\s+(?=-?\d)/g, '$1,'); })
+    .replace(/\}\s*\{/g, '},{').replace(/\]\s*\[/g, '],[').replace(/"\s*\n\s*"/g, '",\n"')
+    .replace(/,\s*([}\]])/g, '$1');
+}
+function isTransient(e) { return /接口返回 (5\d\d|429)|超时|连不上|Failed to fetch|NetworkError/.test((e && e.message) || ''); }
+function askStory(opts, tries) {
+  return aiChat(storySys(), storyUser(opts), CUR.aiImg).then(function (txt) {
+    try { return normalizeStory(parseJSON(txt)); } catch (e) { if (tries) throw e; Magic.msg('豆包写得有点乱，让它重新写一遍…'); return askStory(opts, 1); }
+  }, function (e) {
+    // 豆包那边偶尔忙、网络抖一下：自己再试一次，不用爸妈动手
+    if (tries || !isTransient(e) || /超时/.test(e.message)) throw e;   // 已经等了两分半的就不再让人等一轮
+    Magic.msg('豆包有点忙，再试一次…'); return waitMs(2000).then(function () { return askStory(opts, 1); });
+  });
 }
 function pickEnum(v, list, d) { v = String(v || '').toLowerCase().trim(); return list.indexOf(v) >= 0 ? v : d; }
 function normFocus(f) {
@@ -1734,15 +2042,40 @@ function normFocus(f) {
   if (x2 - x1 < 60 || y2 - y1 < 60) { var cx = (x1 + x2) / 2, cy = (y1 + y2) / 2; x1 = clamp(cx - 120, 0, 880); x2 = x1 + 120 * 2; y1 = clamp(cy - 120, 0, 880); y2 = y1 + 240; x2 = Math.min(x2, 1000); y2 = Math.min(y2, 1000); }
   return [Math.round(x1), Math.round(y1), Math.round(x2), Math.round(y2)];
 }
+var ACTS = ['stay', 'walk', 'bounce', 'jump', 'float', 'fly', 'spin', 'sleep', 'wiggle', 'grow', 'sway'], CKIND = ['character', 'prop', 'scenery'];
+function cleanId(v) { return String(v == null ? '' : v).trim().toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 8); }
+function normCast(list, isNew) {
+  var seen = {};
+  return (Array.isArray(list) ? list : []).map(function (c) {
+    if (!c) return null; var id = cleanId(c.id), name = String(c.name || '').trim().slice(0, 8);
+    if (!id || seen[id] || !name) return null; seen[id] = 1;
+    var o = {id: id, name: name, kind: pickEnum(c.kind, CKIND, 'character')};
+    if (isNew) { o.look = String(c.look || name).slice(0, 80); o.src = 'new'; } else { o.box = normFocus(c.box); o.src = 'orig'; }
+    return o;
+  }).filter(Boolean).slice(0, isNew ? 3 : 8);
+}
 function normalizeStory(j) {
+  var cast = normCast(j.cast, false), newcast = normCast(j.newcast, true).filter(function (n) { return !cast.some(function (c) { return c.id === n.id; }); });
+  var ids = {}; cast.concat(newcast).forEach(function (c) { ids[c.id] = c; });
   var pages = (j.pages || []).filter(function (p) { return p && p.text; }).slice(0, 8).map(function (p) {
-    return {text: String(p.text).trim(), focus: normFocus(p.focus), scene: pickEnum(p.scene, SCN, 'meadow'), motion: pickEnum(p.motion, MOT, 'bounce'), fx: pickEnum(p.fx, FXS, 'sparkles'), tag: String(p.tag || '').slice(0, 28), ask: String(p.ask || '').trim(), bg: String(p.bg || '')};
+    var used = {}, actors = (Array.isArray(p.actors) ? p.actors : []).map(function (a) {
+      var id = cleanId(a && a.id); if (!ids[id] || used[id]) return null; used[id] = 1;
+      var x = parseFloat(a.x); if (isNaN(x)) x = 50; if (x > 0 && x <= 1) x *= 100;
+      return {id: id, x: clamp(x, 8, 92), y: a.y === 'air' ? 'air' : 'ground', size: pickEnum(a.size, ['s', 'm', 'l'], 'm'), act: pickEnum(a.act, ACTS, 'stay')};
+    }).filter(Boolean).slice(0, 6);
+    var talk = (Array.isArray(p.talk) ? p.talk : []).map(function (t) {
+      var who = cleanId(t && t.who), say = String((t && t.say) || '').replace(/^[“"「]|[”"」]$/g, '').trim().slice(0, 22);
+      if (!say) return null; if (who !== 'hero' && !ids[who]) who = 'hero';
+      var nm = String((t && t.name) || '').replace(/[\s“”"「」：:]/g, '').slice(0, 8), o = {who: who, say: say}; if (nm) o.name = nm;
+      return o;
+    }).filter(Boolean).slice(0, 2);
+    return {text: String(p.text).trim(), focus: normFocus(p.focus), actors: actors, talk: talk, scene: pickEnum(p.scene, SCN, 'meadow'), motion: pickEnum(p.motion, MOT, 'bounce'), fx: pickEnum(p.fx, FXS, 'sparkles'), tag: String(p.tag || '').slice(0, 28), ask: String(p.ask || '').trim(), bg: String(p.bg || '')};
   });
   if (pages.length < 2) throw new Error('AI 写的故事不完整，再试一次吧');
   var sure = parseFloat(j.sure); if (isNaN(sure)) sure = 0.8;
-  return {kind: j.kind === 'scene' ? 'scene' : 'character', see: String(j.see || ''), sure: sure, hero: String(j.hero || ''), title: String(j.title || '我的童话书').slice(0, 20), pages: pages, ending: String(j.ending || '')};
+  return {kind: j.kind === 'scene' ? 'scene' : 'character', see: String(j.see || ''), sure: sure, hero: String(j.hero || ''), title: String(j.title || '我的童话书').slice(0, 20), cast: cast, newcast: newcast, pages: pages, ending: String(j.ending || '')};
 }
-var BG_PROMPT = '儿童绘本内页背景插画，水彩加彩铅手绘风格，暖奶油色纸张质感，柔和低饱和配色（雾蓝、芥末黄、陶土红、薰衣草紫），画面简洁、留白多，画面中间下方留出一块空地给主角，不要出现任何人物、动物和文字。画面内容：';
+var BG_PROMPT = '小朋友用蜡笔和彩色马克笔画的背景画：黑色线条歪歪扭扭、蜡笔涂色会涂出线外、简单稚拙、颜色明亮，白纸底色，画面干净、留白多，画面下半部分留出一大片空地。只画地方和天气，不要出现任何人物、动物、城堡房子和文字。画面内容：';
 var SCENE_DESC = {meadow: '阳光草地和两棵小树', forest: '安静的小森林', garden: '开满小花的花园', sky: '蓝天白云', night: '月亮和星星的夜晚', sea: '海底世界', home: '温暖的小房子门口', snow: '下雪的冬天', rain: '下着小雨的草地', rainbow: '雨后的彩虹', party: '彩旗气球的派对', space: '可爱的太空星球'};
 function genBgs(pages, onProg) {
   // 先画第一张：画不成就直接用内置画风；画成了，剩下的 3 张一组同时画（一张约 17 秒）
@@ -1956,6 +2289,7 @@ var STG = {}, SCREEN = 'home', JOB = 0, DEMO = null, CONFIRM_FN = null, VID = nu
 
 function showScreen(id) {
   $$('.screen').forEach(function (s) { s.classList.toggle('on', s.id === 's-' + id); });
+  document.body.classList.toggle('rd', id === 'reader');
   SCREEN = id; $('#app').scrollTop = 0;
   for (var k in STG) { if (k === id) STG[k].start(); else STG[k].stop(); }
   if (id === 'home') refreshHome();
@@ -2004,7 +2338,7 @@ function fillSettings() {
   vn.textContent = S.voiceStyle === 'local' ? '现在用手机自带的声音朗读。'
     : sv ? (SINFO && SINFO.tts ? '后台模式 ✓ 豆包朗读「' + nm + '」，每一页都是同一个声音，做小视频也会带上朗读。' : '后台还没配火山方舟 Key，暂时用手机自带的声音。')
     : !arkKey() ? '先在上面填好火山方舟 Key，就能用豆包朗读；现在先用手机自带的声音。'
-    : '豆包朗读「' + nm + '」已接好 ✓ 每一页都是同一个声音。打开一本书后会提前准备每一页的声音（每句大约 ' + (isCustom(S.voiceStyle) ? '20' : '10') + ' 秒），读过的句子一天内不重复花钱。想让「做小视频」里也带上朗读，请用 server.js 后台模式。';
+    : '豆包朗读「' + nm + '」已接好 ✓ 每一页都是同一个声音。开始读之后会提前准备后面两页（第一句大约要等 ' + (isCustom(S.voiceStyle) ? '20' : '10') + ' 秒），只翻着看、不点朗读就不花钱；读过的句子一天内不重复花钱。想让「做小视频」里也带上朗读，请用 server.js 后台模式。';
 }
 
 /* ---------- 选图 → 处理 ---------- */
@@ -2025,14 +2359,170 @@ function processDrawing(full) {
     var base = toCanvas(CUR.srcImg, 1400, CUR.rot);
     CUR.flat = flatten(autoCrop(base));
     CUR.aiImg = toCanvas(CUR.flat, 1024, 0).toDataURL('image/jpeg', 0.86);
+    CUR.cutFull = undefined;
   }
   var cut = CUR.keepPaper ? null : cutout(CUR.flat);
   if (!cut) { if (!CUR.keepPaper) toast('没找到清楚的轮廓，先保留整张纸', 2800); CUR.keepPaper = true; cut = paperCard(CUR.flat); }
   CUR.hero = cut;
   var pal = extractPalette(cut); CUR.palette = pal.list; CUR.mainColor = pal.main;
-  CUR.drawingURL = cut.toDataURL('image/png');
-  STG.prep.set({img: cut, scene: 'blank', motion: 'float', fx: 'sparkles', tag: 'Hello!', pal: CUR.palette, seed: 9, cover: true});
+  CUR.drawingURL = alphaURL(cut);
+  STG.prep.set({img: cut, scene: 'plain', motion: 'float', fx: 'sparkles', tag: 'Hello!', pal: CUR.palette, seed: 9, cover: true, paper: !!CUR.keepPaper});
   syncChips();
+}
+
+/* ---------- 把画拆成演员：按豆包给的位置框，把宝宝的原笔画一个个切开（一笔不改） ---------- */
+function splitCast(items) {
+  if (!CUR.flat || !items || !items.length) return null;
+  if (CUR.cutFull === undefined) { cutout(CUR.flat); CUR.cutFull = cutout.full || null; }
+  var full = CUR.cutFull; if (!full) return null;
+  var w = full.width, h = full.height, d = full.getContext('2d').getImageData(0, 0, w, h).data, n = w * h, nb = items.length;
+  var lab = new Int32Array(n), stk = new Int32Array(n), sizes = [0], strong = [0], ov = [null], ex = [null], i, k, j, top, cur = 0, inkAll = 0;
+  var bx = items.map(function (it) { var b = it.box, e = 0.015; return [(b[0] / 1000 - e) * w, (b[1] / 1000 - e) * h, (b[2] / 1000 + e) * w, (b[3] / 1000 + e) * h]; });
+  var clip = items.map(function (it) { var b = it.box, e = 0.05; return [(b[0] / 1000 - e) * w, (b[1] / 1000 - e) * h, (b[2] / 1000 + e) * w, (b[3] / 1000 + e) * h]; });
+  var area = bx.map(function (b) { return Math.max(1, (Math.min(b[2], w) - Math.max(b[0], 0)) * (Math.min(b[3], h) - Math.max(b[1], 0))); });
+  var isInk = function (q4) { var R0 = d[q4], G0 = d[q4 + 1], B0 = d[q4 + 2], mx0 = Math.max(R0, G0, B0), mn0 = Math.min(R0, G0, B0); return Math.max(236 - (R0 * 0.3 + G0 * 0.59 + B0 * 0.11), (mx0 - mn0) * 1.5 - 16) > 48; };
+  var inB = function (B, x, y) { return x >= B[0] && x <= B[2] && y >= B[1] && y <= B[3]; };
+  for (i = 0; i < n; i++) {
+    if (d[i * 4 + 3] < 60 || lab[i]) continue;
+    cur++; var cnt = 0, sg = 0, o = new Float64Array(nb), xo = new Float64Array(nb); top = 0; stk[top++] = i; lab[i] = cur;
+    while (top) {
+      var q = stk[--top], qx = q % w, qy = (q / w) | 0, inside = -1, ninside = 0; cnt++;
+      if (isInk(q * 4)) sg++;
+      for (k = 0; k < nb; k++) if (inB(bx[k], qx, qy)) { o[k]++; inside = k; ninside++; }
+      if (ninside === 1) xo[inside]++;
+      if (qx > 0 && !lab[q - 1] && d[(q - 1) * 4 + 3] >= 60) { lab[q - 1] = cur; stk[top++] = q - 1; }
+      if (qx < w - 1 && !lab[q + 1] && d[(q + 1) * 4 + 3] >= 60) { lab[q + 1] = cur; stk[top++] = q + 1; }
+      if (q >= w && !lab[q - w] && d[(q - w) * 4 + 3] >= 60) { lab[q - w] = cur; stk[top++] = q - w; }
+      if (q < n - w && !lab[q + w] && d[(q + w) * 4 + 3] >= 60) { lab[q + w] = cur; stk[top++] = q + w; }
+    }
+    sizes.push(cnt); strong.push(sg); ov.push(o); ex.push(xo); inkAll += cnt;
+  }
+  var minS = Math.max(20, n * 0.00008), claimMin = Math.max(minS * 4, n * 0.0012);
+  // 每个连通块：只占一个框的，整块归它；被几个角色同时「占着」的（地平线、草地、牵绳把大家连在一起），后面按笔画拆开
+  var owner = new Int32Array(cur + 1).fill(-1), groups = [], cgr = {};
+  for (var c = 1; c <= cur; c++) {
+    if (sizes[c] < minS || strong[c] < sizes[c] * 0.12) continue;
+    var oc = ov[c], best = -1, bf = 0, cl = [], scen = [];
+    for (k = 0; k < nb; k++) { var f = oc[k] / sizes[c]; if (f > bf + 0.02 || (Math.abs(f - bf) <= 0.02 && best >= 0 && area[k] < area[best] && f > 0)) { if (f > bf) bf = f; best = k; } }
+    for (k = 0; k < nb; k++) if (ex[c][k] >= claimMin && oc[k] >= area[k] * 0.1) { if (items[k].kind === 'scenery') scen.push(k); else cl.push([k]); }
+    if (scen.length) { scen.sort(function (p, q) { return ex[c][q] - ex[c][p]; }); cl.push(scen); }
+    if (cl.length >= 2 || (cl.length === 1 && bf < 0.6)) {
+      cgr[c] = cl.map(function (mem) { groups.push({c: c, mem: mem, own: mem[0]}); return groups.length - 1; });
+      continue;
+    }
+    if (best < 0 || bf < 0.35) continue;
+    owner[c] = best;
+  }
+  // 拆连在一起的大块：从每个角色「独占」的那片同时沿着笔画往外长，谁先碰到归谁；离自己框太远的线（地平线、绳子）剪掉
+  var po = new Int16Array(n).fill(-1), gl = new Int16Array(n), qh = 0, qt = 0, L, gs, gi, gid;
+  if (groups.length) {
+    for (i = 0; i < n; i++) {
+      L = lab[i]; gs = cgr[L]; if (!gs) continue;
+      var px = i % w, py = (i / w) | 0, hit = -1, nh = 0;
+      for (gi = 0; gi < gs.length; gi++) { var mem = groups[gs[gi]].mem; for (j = 0; j < mem.length; j++) if (inB(bx[mem[j]], px, py)) { hit = gs[gi]; nh++; break; } }
+      if (nh === 1) { gl[i] = hit + 1; stk[qt++] = i; }
+    }
+    while (qh < qt) {
+      var u = stk[qh++], ux = u % w, gu = gl[u], lu = lab[u];
+      if (ux > 0 && !gl[u - 1] && lab[u - 1] === lu) { gl[u - 1] = gu; stk[qt++] = u - 1; }
+      if (ux < w - 1 && !gl[u + 1] && lab[u + 1] === lu) { gl[u + 1] = gu; stk[qt++] = u + 1; }
+      if (u >= w && !gl[u - w] && lab[u - w] === lu) { gl[u - w] = gu; stk[qt++] = u - w; }
+      if (u < n - w && !gl[u + w] && lab[u + w] === lu) { gl[u + w] = gu; stk[qt++] = u + w; }
+    }
+  }
+  // 画里有一整片贴底的草地/地面时：角色最多带到地面顶上一点点，下面的草归草地（不然小恐龙脚下会粘一块草皮）；地面框得太高、会切到腿时不管
+  var foot = items.map(function (it) {
+    if (it.kind === 'scenery') return 0;
+    var lim = 0, b = it.box;
+    items.forEach(function (g) { var gb = g.box; if (g.kind === 'scenery' && gb[2] - gb[0] >= 600 && gb[3] >= 900 && gb[3] - gb[1] <= 450) { var y = (gb[1] + 20) / 1000 * h; if (y > (b[1] + 0.6 * (b[3] - b[1])) / 1000 * h && (!lim || y < lim)) lim = y; } });
+    return lim;
+  });
+  var owned = new Float64Array(nb), ownedS = new Float64Array(nb), spill = items.map(function () { return new Float64Array(nb); });
+  var x0 = new Float64Array(nb).fill(w), y0 = new Float64Array(nb).fill(h), x1 = new Float64Array(nb).fill(-1), y1 = new Float64Array(nb).fill(-1);
+  for (i = 0; i < n; i++) {
+    L = lab[i]; if (!L) continue;
+    var ow = -1, qx2 = i % w, qy2 = (i / w) | 0;
+    if (cgr[L]) {
+      gid = gl[i] - 1;
+      if (gid >= 0 && qx2 > w * 0.012 && qx2 < w * 0.988 && qy2 > h * 0.012 && qy2 < h * 0.988) { var G = groups[gid]; for (j = 0; j < G.mem.length; j++) if (inB(clip[G.mem[j]], qx2, qy2)) { ow = G.own; break; } }
+      if (ow >= 0 && foot[ow] && qy2 > foot[ow]) ow = -1;
+    } else ow = owner[L];
+    if (ow < 0) continue;
+    po[i] = ow; owned[ow]++; if (isInk(i * 4)) ownedS[ow]++;
+    if (qx2 < x0[ow]) x0[ow] = qx2; if (qx2 > x1[ow]) x1[ow] = qx2; if (qy2 < y0[ow]) y0[ow] = qy2; if (qy2 > y1[ow]) y1[ow] = qy2;
+    for (k = 0; k < nb; k++) if (k !== ow && inB(bx[k], qx2, qy2)) spill[k][ow]++;
+  }
+  // 自己一点都没分到的（线条和别的连在一起了），并进连着的那个，比如三座塔楼并成一个城堡
+  var alias = {}, keep = [];
+  groups.forEach(function (G) { for (j = 1; j < G.mem.length; j++) if (G.mem[j] !== G.own && !owned[G.mem[j]]) alias[items[G.mem[j]].id] = items[G.own].id; });
+  for (k = 0; k < nb; k++) {
+    if (owned[k] >= Math.max(minS, inkAll * 0.004)) { if (ownedS[k] >= Math.max(minS, owned[k] * 0.22)) keep.push(k); continue; }
+    if (alias[items[k].id]) continue;
+    var bj = -1, bv = 0; for (j = 0; j < nb; j++) if (spill[k][j] > bv && owned[j] > 0) { bv = spill[k][j]; bj = j; }
+    if (bj >= 0) alias[items[k].id] = items[bj].id;
+  }
+  var tot = 0; keep.forEach(function (kk) { tot += owned[kk]; });
+  if (!keep.length || tot < inkAll * 0.5) return null;
+  var out = keep.map(function (kk) {
+    var pad = 6, X0 = Math.max(0, x0[kk] - pad), Y0 = Math.max(0, y0[kk] - pad), X1 = Math.min(w - 1, x1[kk] + pad), Y1 = Math.min(h - 1, y1[kk] + pad), cw = X1 - X0 + 1, ch = Y1 - Y0 + 1;
+    var cv = mkCanvas(cw, ch), cx = cv.getContext('2d'), im = cx.createImageData(cw, ch), od = im.data, cn = cw * ch, M = new Uint8Array(cn);
+    for (var yy = 0; yy < ch; yy++) for (var xx = 0; xx < cw; xx++) {
+      var si = (Y0 + yy) * w + X0 + xx; if (po[si] !== kk) continue;
+      var di = (yy * cw + xx) * 4, s4 = si * 4; od[di] = d[s4]; od[di + 1] = d[s4 + 1]; od[di + 2] = d[s4 + 2]; od[di + 3] = d[s4 + 3];
+      M[yy * cw + xx] = isInk(s4) ? 1 : 2;
+    }
+    // 轮廓外面连成一大片的浅色纸底（拍照的阴影、没擦干净的纸）去掉；被线圈住的白色（比如白白的脸）留着
+    var seen = new Uint8Array(cn), qq = new Int32Array(cn), qa = 0, qb = 0, p0, pz;
+    var pushB = function (pp) { if (!seen[pp] && M[pp] !== 1) { seen[pp] = 1; qq[qb++] = pp; } };
+    for (p0 = 0; p0 < cw; p0++) { pushB(p0); pushB(cn - 1 - p0); }
+    for (p0 = 0; p0 < ch; p0++) { pushB(p0 * cw); pushB(p0 * cw + cw - 1); }
+    while (qa < qb) { pz = qq[qa++]; var zx = pz % cw; if (zx > 0) pushB(pz - 1); if (zx < cw - 1) pushB(pz + 1); if (pz >= cw) pushB(pz - cw); if (pz < cn - cw) pushB(pz + cw); }
+    var minR = Math.max(60, cn * 0.002);
+    for (p0 = 0; p0 < cn; p0++) {
+      if (seen[p0] !== 1 || M[p0] !== 2) continue;
+      qa = 0; qb = 0; qq[qb++] = p0; seen[p0] = 2;
+      while (qa < qb) { pz = qq[qa++]; var zx2 = pz % cw, nbz = [zx2 > 0 ? pz - 1 : -1, zx2 < cw - 1 ? pz + 1 : -1, pz >= cw ? pz - cw : -1, pz < cn - cw ? pz + cw : -1]; for (var z = 0; z < 4; z++) { var nz = nbz[z]; if (nz >= 0 && seen[nz] === 1 && M[nz] === 2) { seen[nz] = 2; qq[qb++] = nz; } } }
+      if (qb >= minR) for (z = 0; z < qb; z++) od[qq[z] * 4 + 3] = 0;
+    }
+    // 离主体很远的小碎点、断掉的一小截线（别的东西漏过来的）去掉；蜡笔乱涂的云、草这种本来就碎的不动
+    var cl2 = new Int32Array(cn), cs = [0], nc2 = 0, big = 0, opq = 0;
+    for (p0 = 0; p0 < cn; p0++) {
+      if (cl2[p0] || od[p0 * 4 + 3] < 30) continue;
+      nc2++; qa = 0; qb = 0; qq[qb++] = p0; cl2[p0] = nc2;
+      while (qa < qb) { pz = qq[qa++]; var zx3 = pz % cw, nb3 = [zx3 > 0 ? pz - 1 : -1, zx3 < cw - 1 ? pz + 1 : -1, pz >= cw ? pz - cw : -1, pz < cn - cw ? pz + cw : -1]; for (z = 0; z < 4; z++) { var n3 = nb3[z]; if (n3 >= 0 && !cl2[n3] && od[n3 * 4 + 3] >= 30) { cl2[n3] = nc2; qq[qb++] = n3; } } }
+      cs.push(qb); opq += qb; if (qb > big) big = qb;
+    }
+    if (big >= opq * 0.5) { var tiny = Math.max(30, big * 0.015); for (p0 = 0; p0 < cn; p0++) if (cl2[p0] && cs[cl2[p0]] < tiny) od[p0 * 4 + 3] = 0; }
+    cx.putImageData(im, 0, 0);
+    var sc = Math.min(1, 520 / Math.max(cw, ch)), sm = mkCanvas(cw * sc, ch * sc); sm.getContext('2d').drawImage(cv, 0, 0, sm.width, sm.height);
+    var it = items[kk];
+    return {id: it.id, name: it.name, kind: it.kind, src: 'orig', rh: ch / h, gnd: it.kind === 'scenery' && cw / ch > 2.6 && (Y1 + 1) / h > 0.84 ? 1 : 0, url: alphaURL(withOutline(sm, 4))};
+  });
+  return {cast: out, alias: alias};
+}
+/* 故事需要、画里没有的新角色：让豆包参考宝宝的画风来画（白底），再自动抠出来 */
+function aiSprite(look) {
+  var body = {prompt: '完全模仿参考图里小朋友的画法：黑色马克笔歪歪扭扭的线条、蜡笔涂色、涂色会涂出线外、简单幼稚、颜色鲜艳。画' + look + '，只画这一个，放在纯白色背景正中间，周围什么都不要，没有文字，没有阴影，没有边框。',
+    image: CUR.aiImg, size: '2048x2048', response_format: 'b64_json', output_format: 'jpeg', watermark: false, model: S.imgModel.trim()};
+  var p = useServer() ? fetchJSON(serverURL('/api/image'), {method: 'POST', headers: serverHeaders(), body: JSON.stringify({prompt: body.prompt, image: body.image, size: body.size, watermark: false})}, 180000)
+    : fetchJSON(ARK + '/images/generations', {method: 'POST', headers: {'content-type': 'application/json', Authorization: 'Bearer ' + arkKey()}, body: JSON.stringify(body)}, 180000);
+  return p.then(function (j) {
+    var it = j.data && j.data[0]; if (!it || !it.b64_json) throw new Error(errText(j) || '没有拿到图片');
+    return loadImg('data:image/jpeg;base64,' + it.b64_json);
+  }).then(function (im) {
+    var cut = cutout(toCanvas(im, 900, 0)); if (!cut) throw new Error('新角色没抠出来');
+    var sc = Math.min(1, 520 / Math.max(cut.width, cut.height)), sm = mkCanvas(cut.width * sc, cut.height * sc); sm.getContext('2d').drawImage(cut, 0, 0, sm.width, sm.height);
+    return alphaURL(sm);
+  });
+}
+function canSprite() { return !!CUR.aiImg && (useServer() ? !!(SINFO && SINFO.image) : !!arkKey()); }   // 补画新角色：直连用火山方舟 Key，后台模式由后台画
+function genNewCast(list, onProg) {
+  if (!list || !list.length || !canSprite()) return Promise.resolve([]);
+  var done = 0;
+  return Promise.all(list.map(function (nc) {
+    return aiSprite(nc.look || nc.name).then(function (u) { return {id: nc.id, name: nc.name, kind: nc.kind, src: 'new', rh: null, url: u}; }, function () { return null; })
+      .then(function (r) { done++; onProg(done, list.length, nc.name); return r; });
+  })).then(function (r) { return r.filter(Boolean); });
 }
 
 /* ---------- 生成 ---------- */
@@ -2040,7 +2530,7 @@ var Magic = {
   t: null, k: 0, p: 0,
   msgs: ['正在认真看宝宝的画…', '找到了好多漂亮的颜色…', '在想主角叫什么名字…', '开始写童话啦…', '给每一页配上画面…', '正在装订小书…'],
   start: function () {
-    STG.magic.set({img: CUR.hero, scene: 'blank', motion: 'float', fx: 'sparkles', tag: '', pal: CUR.palette, seed: 5, cover: true});
+    STG.magic.set({img: CUR.hero, scene: 'plain', motion: 'float', fx: 'sparkles', tag: '', pal: CUR.palette, seed: 5, cover: true});
     var self = this; this.k = 0; this.p = 4; this.bar(4); $('#magicMsg').textContent = this.msgs[0];
     clearInterval(this.t);
     this.t = setInterval(function () { self.k++; $('#magicMsg').textContent = self.msgs[Math.min(self.msgs.length - 1, Math.floor(self.k / 2))]; self.p = Math.min(88, self.p + (90 - self.p) * 0.06); self.bar(self.p); }, 1300);
@@ -2053,10 +2543,10 @@ function useAI() { return aiOn() && !CUR.forceTpl; }
 function buildBook(story, mode) {
   return {id: 'b' + Date.now().toString(36) + Math.floor(Math.random() * 1e4), created: Date.now(), mode: mode, kind: story.kind === 'scene' ? 'scene' : 'character', title: story.title || '我的童话书', hero: story.hero || '', see: story.see || '', sure: story.sure == null ? 1 : story.sure,
     child: S.child.trim() || '宝宝', age: S.age, theme: S.theme, pages: story.pages, ending: story.ending || '', drawing: CUR.drawingURL, photo: CUR.aiImg || null,
-    world: story.kind === 'scene' && CUR.flat && CUR.aiImg ? CUR.flat.toDataURL('image/jpeg', 0.86) : '', palette: CUR.palette, mainColor: CUR.mainColor || '', seed: Math.floor(Math.random() * 100000), bgs: [], say: ''};
+    world: story.kind === 'scene' && CUR.flat && CUR.aiImg ? CUR.flat.toDataURL('image/jpeg', 0.86) : '', cast: [], alias: {}, paper: !!CUR.keepPaper, palette: CUR.palette, mainColor: CUR.mainColor || '', seed: Math.floor(Math.random() * 100000), bgs: [], say: ''};
 }
 function finalize(b) {
-  return loadWorld(b).then(function () { return loadImg(b.drawing); }).then(function (img) {
+  return loadWorld(b).then(function () { return loadCast(b); }).then(function () { return loadImg(b.drawing); }).then(function (img) {
     var bg0 = null;
     return (b.bgs && b.bgs[0] ? loadImg(b.bgs[0]).catch(function () { return null; }) : Promise.resolve(null)).then(function (x) { bg0 = x; b.thumb = snapshot(b, img, 0, 400, null).toDataURL('image/jpeg', 0.82); void bg0; return DB.put(b); });
   }).then(function () { return b; });
@@ -2075,11 +2565,19 @@ function makeBook(say) {
     return;
   }
   var my = ++JOB; showScreen('magic'); Magic.start();
-  aiChat(storySys(), storyUser(opts), CUR.aiImg).then(function (txt) {
+  askStory(opts).then(function (story) {
     if (my !== JOB) return null;
-    var b = buildBook(normalizeStory(parseJSON(txt)), 'ai'); b.say = say;
-    if (!imgOn() || b.kind === 'scene') return b;
-    return genBgs(b.pages, function (k, n) { Magic.msg('正在画背景插画 ' + (k + 1) + '/' + n + '…'); Magic.bar(60 + 35 * k / n); }).then(function (bgs) { b.bgs = bgs; return b; });
+    var b = buildBook(story, 'ai'); b.say = say;
+    if (b.kind !== 'scene' && story.cast.length) {
+      Magic.msg('正在把画里的小家伙请出来…');
+      var sp = null; try { sp = splitCast(story.cast); } catch (e) { sp = null; }
+      if (sp) { b.cast = sp.cast; b.alias = sp.alias; }
+    }
+    var jobs = [];
+    if (b.cast.length && story.newcast.length) jobs.push(genNewCast(story.newcast, function (k, n, nm) { Magic.msg('豆包照着宝宝的画风，画好了「' + nm + '」' + k + '/' + n + '…'); }).then(function (nc) { b.cast = b.cast.concat(nc); }));
+    if (imgOn() && b.kind !== 'scene') jobs.push(genBgs(b.pages, function (k, n) { Magic.msg('正在画背景 ' + (k + 1) + '/' + n + '…'); Magic.bar(60 + 35 * k / n); }).then(function (bgs) { b.bgs = bgs; }));
+    if (jobs.length) Magic.msg(story.newcast.length && b.cast.length ? '豆包在照着宝宝的画风画新朋友…' : '正在画背景…');
+    return Promise.all(jobs).then(function () { return b; });
   }).then(function (b) {
     if (!b || my !== JOB) return;
     return finalize(b).then(function (bb) { if (my !== JOB) return; Magic.stop(); CUR.book = bb; if (say) openReader(bb, true); else showReveal('confirm'); });
@@ -2088,7 +2586,8 @@ function makeBook(say) {
 function showError(e) {
   showScreen(CUR.hero ? 'prep' : 'home');
   var box = openModal(); el('h3', null, '哎呀，这次没变成功', box); el('p', null, (e && e.message) || String(e), box);
-  el('p', null, useServer() ? '可以检查一下后台是否在运行、口令对不对。也可以先用体验模式，请宝宝说说画的是什么。' : '可以检查一下设置里的 Key 和模型 ID（模型要能看图片，火山方舟里要先开通）。也可以先用体验模式，请宝宝说说画的是什么。', box);
+  var msg = (e && e.message) || '', busy = isTransient(e), fmt = /格式/.test(msg);
+  el('p', null, busy ? '豆包那边有点忙，或者网络不太稳。等半分钟再点「再试一次」，一般就好了。' : fmt ? '豆包这次写的故事格式乱了，再试一次就好。' : useServer() ? '可以检查一下后台是否在运行、口令对不对。也可以先用体验模式，请宝宝说说画的是什么。' : '可以检查一下设置里的 Key 和模型 ID（模型要能看图片，火山方舟里要先开通）。也可以先用体验模式，请宝宝说说画的是什么。', box);
   var row = el('div', 'cbtns', null, box);
   btn(row, 'btn yellow', 'retryMake', 'i-redo', '再试一次');
   btn(row, 'btn', 'tplMode', 'i-chat', '用体验模式');
@@ -2097,7 +2596,7 @@ function showError(e) {
 
 /* ---------- 识别结果 / 宝宝来说 ---------- */
 function showReveal(mode) {
-  STG.reveal.set({img: CUR.hero, scene: 'blank', motion: 'grow', fx: 'hearts', tag: '', pal: CUR.palette, seed: 3, cover: true});
+  STG.reveal.set({img: CUR.hero, scene: 'plain', motion: 'grow', fx: 'hearts', tag: '', pal: CUR.palette, seed: 3, cover: true});
   $('#revConfirm').hidden = mode !== 'confirm'; $('#revAsk').hidden = mode === 'confirm';
   if (mode === 'confirm') {
     var b = CUR.book, low = b.sure < 0.5, see = $('#revSee');
@@ -2153,27 +2652,33 @@ function pageInfo(b, i) {
   var n = b.pages.length;
   if (i <= 0) return {kind: 'cover', scene: 'cover', motion: 'float', fx: 'sparkles', tag: 'My Little Storybook', focus: [0, 0, 1000, 1000]};
   if (i > n) return {kind: 'end', scene: 'end', motion: 'grow', fx: 'hearts', tag: 'The End', focus: [0, 0, 1000, 1000]};
-  var p = b.pages[i - 1]; return {kind: 'page', scene: p.scene, motion: p.motion, fx: p.fx, tag: p.tag, text: p.text, ask: p.ask, focus: p.focus || [0, 0, 1000, 1000]};
+  var p = b.pages[i - 1]; return {kind: 'page', scene: p.scene, motion: p.motion, fx: p.fx, tag: p.tag, text: p.text, ask: p.ask, focus: p.focus || [0, 0, 1000, 1000], actors: p.actors || [], talk: p.talk || []};
 }
 function stateFor(b, img, i, bg) {
   var p = pageInfo(b, i), wimg = b.kind === 'scene' ? WORLD[b.id] || null : null;
-  var st = {img: img, scene: p.scene, motion: p.motion, fx: p.fx, tag: p.tag, pal: fixPal(b.palette), seed: (b.seed || 1) + i * 131, bgImg: bg || null, tagLeft: !!bg, cover: p.kind === 'cover', noGround: !!NOGROUND[p.scene] && !bg, dark: p.scene === 'space' && !bg, parts: [],
-    world: null, focus: null, v0: null, v1: null, camT: null, cur: null};
+  var st = {img: img, scene: p.scene, motion: p.motion, fx: p.fx, tag: p.tag, pal: fixPal(b.palette), seed: (b.seed || 1) + i * 131, bgImg: bg || null, tagLeft: !!bg, cover: p.kind === 'cover', paper: !!b.paper, noGround: !!NOGROUND[p.scene] && !bg, dark: p.scene === 'space' && !bg, parts: [],
+    world: null, focus: null, v0: null, v1: null, camT: null, cur: null, actors: null, castMap: null, heroId: '', talk: null, t0: null, hits: null, order: null, boing: {}, hbLock: 0};
   if (wimg) { st.world = wimg; st.focus = p.focus; st.v1 = viewFor(wimg, p.focus); st.bgImg = null; st.tagLeft = false; st.noGround = true; st.dark = false; }
+  var cm = !wimg && b.cast && b.cast.length ? CASTIMG[b.id] : null;
+  if (cm && p.kind !== 'cover') {
+    var acts = p.kind === 'end' ? endLineup(b, cm) : resolveActors(b, p.actors, cm);
+    if (acts.length) { layoutActors(acts, cm); st.actors = acts; st.castMap = cm; st.heroId = cm.hero; }
+  }
+  if (p.kind === 'page' && p.talk && p.talk.length) st.talk = p.talk.map(function (tk) { return {who: rid(b, tk.who), say: tk.say, name: tk.name}; });
   return st;
 }
 function bgFor(i) { var n = R.book.pages.length; return i >= 1 && i <= n ? (R.bgs[i - 1] || null) : null; }
 function lastIdx() { return R.book.pages.length + 1; }
 function openReader(b, saved) {
-  R.book = b; R.i = 0; R.auto = false; R.saved = !!saved; Voice.stop();
-  kidFontLoad(b.title + (b.ending || '') + b.pages.map(function (p) { return (p.text || '') + (p.ask || ''); }).join('') + '问问宝宝故事讲完啦0123456789');
-  return loadWorld(b).then(function () { return loadImg(b.drawing); }).then(function (img) {
+  R.book = b; R.i = 0; stopAuto(); R.saved = !!saved; Voice.stop();
+  kidFontLoad(b.title + (b.ending || '') + b.pages.map(function (p) { return (p.text || '') + (p.ask || '') + (p.talk || []).map(function (t) { return t.say; }).join(''); }).join('') + '问问宝宝故事讲完啦0123456789');
+  return loadWorld(b).then(function () { return loadCast(b); }).then(function () { return loadImg(b.drawing); }).then(function (img) {
     R.img = img;
     return Promise.all((b.bgs || []).map(function (u) { return u ? loadImg(u).catch(function () { return null; }) : null; }));
   }).then(function (bgs) {
     R.bgs = bgs || []; renderPage(); showScreen('reader');
     if (S.bgm) Music.start(); bgmUI();
-    prefetchSpeech(b);
+    prefetchSpeech(b, 0, 2);
   });
 }
 /* 绘本正文：首字放进画里主色的水彩色块，主角名字上色加波浪线，「蹦蹦跳跳」这类叠词做成跳跳字 */
@@ -2316,7 +2821,7 @@ function renderPage() {
     el('div', 'cauthor', '画画：小画家 ' + b.child + '　·　' + fmtDate(b.created), body);
     var cb = el('div', 'cbtns', null, body);
     btn(cb, 'btn yellow', 'auto', 'i-play', '讲给宝宝听（自动翻页）');
-    btn(cb, 'btn', 'next', 'i-book', '自己翻着看');
+    btn(cb, 'btn', 'readSelf', 'i-book', '自己翻着看');
     el('div', 'tip', '小提示：点一点画里的小家伙，它会跳起来哦', body);
   } else if (p.kind === 'end') {
     el('div', 'theend', 'The End', body);
@@ -2336,40 +2841,67 @@ function renderPage() {
       var tg = el('span', 'atag', null, ak); tg.insertAdjacentHTML('beforeend', QSTAR); el('span', null, '问问宝宝', tg);
       el('span', null, ask, ak);
     }
-    var pn = el('div', 'pnum', null, pc); pn.insertAdjacentHTML('beforeend', SPRIG); el('b', null, String(i), pn); pn.insertAdjacentHTML('beforeend', SPRIG.replace('<svg ', '<svg style="transform:scaleX(-1)" '));
   }
-  var dots = el('div', 'pdots', null, body); for (var k = 0; k <= n + 1; k++) el('i', k === i ? 'on' : '', null, dots);
+  var ft = $('#pfoot'); ft.innerHTML = SPRIG;
+  for (var k = 0; k <= n + 1; k++) { if (k === i && p.kind === 'page') el('b', null, String(i), ft); else el('i', k === i ? 'on' : '', null, ft); }
+  ft.insertAdjacentHTML('beforeend', SPRIG.replace('<svg ', '<svg style="transform:scaleX(-1)" '));
+  fitPage(); requestAnimationFrame(fitPage);
   $('#rTitle').textContent = b.title;
   $('#prevBtn').disabled = i === 0; $('#nextBtn').disabled = i === n + 1;
-  speakUI(false);
+  speakUI(!!R.auto);   // 自动讲翻页的那一下，按钮保持「停一停」，不闪成「接着讲」
+}
+/* 正文按这一页剩下的空间自动调字号：长段落 + 问问宝宝 也能一页放下，实在放不下才滑动（底部有渐隐提示） */
+function fitPage() {
+  var body = $('#pbody'), page = $('#page'); if (!body || !page) return;
+  page.style.removeProperty('--sw'); if (!body.clientHeight) return;
+  var pc = body.querySelector('.pcontent'), over = function () { return body.scrollHeight > body.clientHeight + 1; };
+  if (pc) {
+    pc.style.removeProperty('--k'); pc.style.removeProperty('--lh');
+    var lh0 = parseFloat(getComputedStyle(pc).getPropertyValue('--lh')) || 1.95, steps = [], i;
+    for (i = 1; i <= 5; i++) steps.push([pc, '--lh', (lh0 - i * 0.05).toFixed(2)]);
+    for (i = 1; i <= 4; i++) steps.push([pc, '--k', (1 - i * 0.035).toFixed(3)]);
+    for (i = 1; i <= 4; i++) steps.push([page, '--sw', (100 - i * 4) + '%']);
+    for (i = 1; i <= 4; i++) steps.push([pc, '--k', (0.86 - i * 0.035).toFixed(3)]);
+    for (i = 0; i < steps.length && over(); i++) steps[i][0].style.setProperty(steps[i][1], steps[i][2]);
+  }
+  body.classList.toggle('more', over());
 }
 function go(d, manual) {
   if (R.busy) return; var ni = R.i + d; if (ni < 0 || ni > lastIdx()) return;
-  if (manual) R.auto = false;
-  R.busy = true; Voice.stop(); Sfx.page();
+  if (manual) R.auto = !!R.autoMode;   // 自动讲的时候停下来看一会儿，再点下一页/上一页：从新的一页接着讲、接着自动翻
+  R.busy = true; clearGap(); Voice.stop(); Sfx.page();
   var pg = $('#page'); pg.className = 'page ' + (d > 0 ? 'flipOut' : 'flipOutB');
   setTimeout(function () {
     R.i = ni; renderPage(); pg.className = 'page ' + (d > 0 ? 'flipIn' : 'flipInB');
     setTimeout(function () { pg.className = 'page'; R.busy = false; if (R.auto && SCREEN === 'reader') readNow(); }, 320);
   }, 250);
 }
-function speechFor(b, i) { var p = pageInfo(b, i); if (p.kind === 'cover') return b.title + '。小画家' + b.child + '的童话书。'; if (p.kind === 'end') return '故事讲完啦。' + (b.ending || ''); return p.text; }
+function speechFor(b, i) {
+  var p = pageInfo(b, i); if (p.kind === 'cover') return b.title + '。小画家' + b.child + '的童话书。'; if (p.kind === 'end') return '故事讲完啦。' + (b.ending || '');
+  var t = p.text; (p.talk || []).forEach(function (tk) { t += (/[。！？!?]$/.test(t) ? '' : '。') + (tk.name && (b.kind === 'scene' || !(b.cast || []).length) ? tk.name : castName(b, tk.who)) + '说：“' + tk.say + '”'; });
+  return t;
+}
 function speakUI(on) {
-  var s = $('#speakBtn'); s.innerHTML = ''; s.appendChild(icon(on ? 'i-stop' : 'i-speak')); el('span', null, on ? (R.auto ? '停一停（自动讲中）' : '停一停') : '读给宝宝听', s);
+  var paused = !on && R.autoMode;
+  var s = $('#speakBtn'); s.innerHTML = ''; s.appendChild(icon(on ? 'i-stop' : paused ? 'i-play' : 'i-speak')); el('span', null, on ? (R.auto ? '停一停（自动讲中）' : '停一停') : paused ? '接着讲（自动翻页）' : '读给宝宝听', s);
   s.className = 'btn small ' + (on ? 'pink' : 'yellow');
   var tx = $('#pbody .tx'); if (tx) tx.classList.toggle('hl', on);
 }
+/* 自动讲：autoMode = 这一轮是「自动讲」（暂停了也还算）；auto = 现在正在自动往下讲 */
+function clearGap() { clearTimeout(R.gapT); R.gapT = null; }
+function stopAuto() { R.auto = false; R.autoMode = false; clearGap(); }
 function readNow() {
-  speakUI(true);
+  clearGap(); speakUI(true); prefetchSpeech(R.book, R.i + 1, 2);
+  var at = R.i;
   Voice.speak(speechFor(R.book, R.i), function () {
-    speakUI(false);
-    if (!R.auto) return;
-    if (R.i < lastIdx()) setTimeout(function () { if (R.auto && SCREEN === 'reader' && !R.busy) go(1); }, 1100);
-    else R.auto = false;
+    if (R.auto && R.i >= lastIdx()) stopAuto();   // 讲到最后一页，这一轮自动讲就结束了
+    if (!R.auto) { speakUI(false); return; }
+    // 读完到翻页之间停一秒，这一秒也算「正在讲」：按钮还是「停一停」，点了就是暂停
+    R.gapT = setTimeout(function () { R.gapT = null; if (R.auto && R.i === at && SCREEN === 'reader' && !R.busy) go(1); }, 1100);
   });
 }
 function bgmUI() { var b = $('#bgmBtn'); b.classList.toggle('on', S.bgm); b.classList.toggle('off', !S.bgm); }
-function closeReader() { Voice.stop(); R.auto = false; Music.stop(); showScreen(R.from || 'home'); R.from = null; }
+function closeReader() { Voice.stop(); stopAuto(); Music.stop(); showScreen(R.from || 'home'); R.from = null; }
 
 /* ---------- 书架 ---------- */
 var SHELF = {};
@@ -2486,7 +3018,7 @@ function recordVideo() {
   if (!window.MediaRecorder || !probe.captureStream) { var bx = openModal(); el('h3', null, '这个浏览器录不了视频', bx); el('p', null, '可以换用手机自带的 Safari 或 Chrome 打开，或者先「保存成长图」。', bx); btn(bx, 'btn mt', 'modalClose', null, '知道了'); return; }
   var b = R.book, n = b.pages.length, VW = 720, VH = 1280, cv = mkCanvas(VW, VH), c = cv.getContext('2d'), segs = [], i;
   for (i = 0; i <= n + 1; i++) { var p = pageInfo(b, i); segs.push({i: i, p: p, st: stateFor(b, R.img, i, bgFor(i)), text: p.kind === 'end' ? (b.ending || '') : (p.text || ''), say: speechFor(b, i), buf: null, dur: 0, start: 0}); }
-  Voice.stop(); R.auto = false; speakUI(false);
+  Voice.stop(); stopAuto(); speakUI(false);
   Music.unlock(); var ac = Music.ctx;
   var box = openModal(); el('h3', null, '正在录小视频…', box); var info = el('p', null, '准备中…', box);
   cv.className = 'recprev'; box.appendChild(cv);
@@ -2540,7 +3072,7 @@ function showVideo(blob, type, hasVoice) {
   var v = el('video', null, null, box); v.src = url; v.controls = true; v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
   var a = el('a', 'btn yellow', null, box); a.href = url; a.download = name; a.appendChild(icon('i-down')); a.appendChild(document.createTextNode('保存视频'));
   try { if (navigator.canShare && navigator.canShare({files: [new File([blob], name, {type: type})]})) btn(box, 'btn mt', 'shareVid', 'i-share', '分享给家人'); } catch (e) {}
-  if (!hasVoice) el('p', null, '视频里是会动的画面、字幕和音乐盒。想要带朗读声音，在设置里接入朗读接口就可以。', box);
+  if (!hasVoice) el('p', null, '视频里是会动的画面、字幕和音乐盒。' + (!ttsOn() ? '想带上朗读声音：在设置里填好火山方舟 Key、选一个豆包的声音，并用 server.js 后台模式做视频。' : !useServer() ? '想带上豆包朗读：请用 server.js 后台模式做视频（浏览器直连豆包拿不到声音文件）。' : '这次豆包朗读没准备好，过一会儿再录一次就有声音了。'), box);
   if (ext === 'webm') el('p', null, '这台手机录出来是 webm 格式，发微信前可以用剪映转一下。', box);
   btn(box, 'btn ghost mt', 'modalClose', null, '关闭');
 }
@@ -2560,6 +3092,19 @@ function printBook() {
 }
 
 /* ---------- 动作（事件委托） ---------- */
+/* 换故事 / 让宝宝说说：先把「这本书自己的画」放回来（不然会拿最近一次上传的那张画去拆角色） */
+function useBookDrawing(b) {
+  CUR.hero = R.img; CUR.palette = b.palette; CUR.mainColor = b.mainColor || ''; CUR.drawingURL = b.drawing; CUR.aiImg = b.photo || null;
+  CUR.forceTpl = false; CUR.keepPaper = !!b.paper; CUR.flat = null; CUR.cutFull = undefined; CUR.srcImg = null; CUR.rot = 0; CUR.book = null;
+  STG.prep.set({img: CUR.hero, scene: 'plain', motion: 'float', fx: 'sparkles', tag: 'Hello!', pal: CUR.palette, seed: 9, cover: true, paper: CUR.keepPaper});
+  var src = b.world || b.photo; if (!src) return Promise.resolve();
+  return loadImg(src).then(function (im) { CUR.srcImg = im; CUR.flat = toCanvas(im, 1400, 0); }, function () {});
+}
+function redoBook(b) {
+  if (b.mode === 'demo') { var themes = Object.keys(TPL); S.theme = themes[Math.floor(Math.random() * themes.length)]; saveS(); var nb = buildBook(templateStory('小橘猫'), 'template'); nb.say = '小橘猫'; finalize(nb).then(function (x) { openReader(x, true); }); return; }
+  if (useAI()) { CUR.lastSay = b.say || ''; makeBook(b.say || ''); }
+  else { var keep = S.theme; var ks = Object.keys(TPL).filter(function (k) { return k !== b.theme; }); S.theme = pickOne(ks); var nb2 = buildBook(templateStory(b.say || b.hero), 'template'); nb2.say = b.say || b.hero; S.theme = keep; finalize(nb2).then(function (x) { openReader(x, true); }); }
+}
 var ACT = {
   go: function (e) { var to = e.getAttribute('data-to'); closeModal(); showScreen(to); },
   pick: function (e) { var inp = e.getAttribute('data-src') === 'cam' ? $('#fileCam') : $('#fileAlb'); inp.value = ''; inp.click(); },
@@ -2587,26 +3132,28 @@ var ACT = {
   closeSheet: closeSheet,
   prev: function () { go(-1, true); },
   next: function () { go(1, true); },
-  speak: function () { if (Voice.busy) { Voice.stop(); R.auto = false; speakUI(false); } else { R.auto = false; readNow(); } },
-  auto: function () { R.auto = true; readNow(); },
-  again: function () { R.auto = false; Voice.stop(); R.i = 0; renderPage(); },
-  'm-auto': function () { closeSheet(); R.auto = true; readNow(); },
+  speak: function () {
+    if (Voice.busy || R.gapT) { clearGap(); Voice.stop(); R.auto = false; speakUI(false); if (R.autoMode) toast('先停一停～点下一页，或者点「接着讲」，会接着自动讲', 3200); }   // 只是暂停，不退出自动讲
+    else { R.auto = !!R.autoMode; readNow(); }
+  },
+  auto: function () { R.autoMode = true; R.auto = true; readNow(); },
+  readSelf: function () { stopAuto(); Voice.stop(); speakUI(false); go(1, true); },
+  again: function () { stopAuto(); Voice.stop(); R.i = 0; renderPage(); },
+  'm-auto': function () { closeSheet(); R.autoMode = true; R.auto = true; readNow(); },
   'm-long': showLong,
   'm-video': recordVideo,
   'm-print': printBook,
   'm-fix': function () {
-    closeSheet(); Voice.stop(); R.auto = false; Music.stop();
-    var b = R.book; CUR.hero = R.img; CUR.palette = b.palette; CUR.mainColor = b.mainColor || ''; CUR.drawingURL = b.drawing; CUR.aiImg = b.photo || null; CUR.forceTpl = false; CUR.lastSay = '';
-    showReveal('ask');
+    closeSheet(); Voice.stop(); stopAuto(); Music.stop();
+    useBookDrawing(R.book).then(function () { CUR.lastSay = ''; showReveal('ask'); });
   },
   'm-redo': function () {
-    closeSheet(); Voice.stop(); R.auto = false; Music.stop();
-    var b = R.book; CUR.hero = R.img; CUR.palette = b.palette; CUR.mainColor = b.mainColor || ''; CUR.drawingURL = b.drawing; CUR.aiImg = b.photo || null; CUR.forceTpl = false;
-    if (b.mode === 'demo') { var themes = Object.keys(TPL); S.theme = themes[Math.floor(Math.random() * themes.length)]; saveS(); var nb = buildBook(templateStory('小橘猫'), 'template'); nb.say = '小橘猫'; finalize(nb).then(function (x) { openReader(x, true); }); return; }
-    if (useAI()) { CUR.lastSay = b.say || ''; makeBook(b.say || ''); }
-    else { var keep = S.theme; var ks = Object.keys(TPL).filter(function (k) { return k !== b.theme; }); S.theme = pickOne(ks); var nb2 = buildBook(templateStory(b.say || b.hero), 'template'); nb2.say = b.say || b.hero; S.theme = keep; finalize(nb2).then(function (x) { openReader(x, true); }); }
+    closeSheet(); Voice.stop(); stopAuto(); Music.stop();
+    var b = R.book;
+    useBookDrawing(b).then(function () { redoBook(b); });
   },
   'm-del': function () { closeSheet(); var id = R.book.id; confirmBox('删除这本书？', '删除后就找不回来了哦。', '删除', function () { DB.del(id).then(function () { Voice.stop(); Music.stop(); toast('已经删除'); showScreen('shelf'); }); }); },
+
   openBook: function (e) { var b = SHELF[e.getAttribute('data-id')]; if (b) { R.from = 'shelf'; openReader(b, true); } },
   delBook: function (e) { var id = e.getAttribute('data-id'), b = SHELF[id]; confirmBox('删除《' + (b ? b.title : '') + '》？', '删除后就找不回来了哦。', '删除', function () { DB.del(id).then(renderShelf); }); },
   confirmOk: function () { var f = CONFIRM_FN; CONFIRM_FN = null; closeModal(); if (f) f(); },
@@ -2693,12 +3240,14 @@ var ACT = {
 function init() {
   makePaper();
   DEMO = demoDrawing();
+  window.addEventListener('resize', function () { if (SCREEN === 'reader') fitPage(); });
   STG.home = new Stage($('#homeStage')); STG.prep = new Stage($('#prepStage')); STG.magic = new Stage($('#magicStage'));
   STG.reveal = new Stage($('#revStage')); STG.reader = new Stage($('#readStage'));
   STG.home.set({img: DEMO, scene: 'meadow', motion: 'bounce', fx: 'sparkles', tag: 'My Little Storybook', pal: extractPalette(DEMO).list, seed: 11});
 
   document.addEventListener('click', function (e) {
     Music.unlock(); Voice.unlock();
+    if (e.target.closest && !e.target.closest('#app') && $('#sheet').classList.contains('on')) { closeSheet(); return; }   // 电脑/平板上点到书本外面的空白，也能关掉底部菜单
     var t = e.target.closest ? e.target.closest('[data-act]') : null; if (!t || t.disabled) return;
     var f = ACT[t.getAttribute('data-act')]; if (f) { e.preventDefault(); f(t, e); }
   });
@@ -2716,7 +3265,7 @@ function init() {
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3 && Date.now() - st < 700) go(dx < 0 ? 1 : -1, true);
   }, {passive: true});
   document.addEventListener('keydown', function (e) { if (SCREEN !== 'reader') return; if (e.key === 'ArrowRight') go(1, true); if (e.key === 'ArrowLeft') go(-1, true); });
-  document.addEventListener('visibilitychange', function () { if (document.hidden && !(REC && REC.rec && REC.rec.state === 'recording')) { Voice.stop(); R.auto = false; if (SCREEN === 'reader') speakUI(false); } });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && !(REC && REC.rec && REC.rec.state === 'recording')) { Voice.stop(); clearGap(); R.auto = false; if (SCREEN === 'reader') speakUI(false); } });
 
   document.addEventListener('focusout', function () { setTimeout(function () { var ap = $('#app'); if (ap.scrollTop) ap.scrollTop = 0; }, 120); });
   Voice.init();
