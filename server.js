@@ -8,10 +8,12 @@
   Key 都放在后台，页面里什么都不用填，适合公开给别人用。
 
   配置（环境变量，也可以写在同文件夹的 .env 文件里，一行一个 KEY=VALUE）
-    ARK_API_KEY           火山方舟 API Key：看图写故事 + 朗读 + 画背景和新角色（必填）
+    ARK_API_KEY           火山方舟 API Key：看图写故事 + 朗读 + 画图 + 动画片（必填）
     STORY_MODEL           看图写故事的模型，默认 doubao-seed-2-1-turbo-260628（已关闭深度思考）
     AUDIO_MODEL           朗读的模型，默认 doubao-seed-audio-1-5-261128；填 off 关闭
     IMAGE_MODEL           画背景、补画新角色的模型，默认 doubao-seedream-5-5-261028；填 off 关闭
+    VIDEO_MODEL           童话书变动画片的视频模型，默认 doubao-seedance-2-5-260628；填 off 关闭
+                          画好的片段会存到旁边的「动画片」文件夹（视频链接 24 小时就失效）
     SPEECH_API_KEY        豆包语音（新版控制台）的 API Key：只用于「听宝宝说话」（可选）
     SPEECH_APP_ID         或者用旧版控制台的 APP ID
     SPEECH_ACCESS_TOKEN   和 Access Token
@@ -49,6 +51,7 @@ var CFG = {
   storyModel: trim(E.STORY_MODEL) || 'doubao-seed-2-1-turbo-260628',
   audioModel: trim(E.AUDIO_MODEL) || 'doubao-seed-audio-1-5-261128',
   imageModel: trim(E.IMAGE_MODEL) || 'doubao-seedream-5-5-261028',
+  videoModel: trim(E.VIDEO_MODEL) || 'doubao-seedance-2-5-260628',
   spKey: trim(E.SPEECH_API_KEY),
   spAppId: trim(E.SPEECH_APP_ID),
   spToken: trim(E.SPEECH_ACCESS_TOKEN),
@@ -56,10 +59,12 @@ var CFG = {
   origins: trim(E.ALLOW_ORIGIN || '*').split(',').map(trim).filter(Boolean),
   rate: parseInt(E.RATE_LIMIT || '40', 10)
 };
+var MOVIE_DIR = path.join(__dirname, '动画片');   // 画好的动画片片段存在这里
 var FEAT = {
   chat: !!CFG.arkKey,
   image: !!CFG.arkKey && CFG.imageModel !== 'off',
   tts: !!CFG.arkKey && CFG.audioModel !== 'off',
+  video: !!CFG.arkKey && CFG.videoModel !== 'off',
   asr: !!(CFG.spKey || (CFG.spAppId && CFG.spToken))
 };
 
@@ -78,7 +83,7 @@ function corsHeaders(req) {
   var origin = req.headers.origin || '', allow = '';
   if (CFG.origins.indexOf('*') >= 0) allow = '*';
   else if (CFG.origins.indexOf(origin) >= 0) allow = origin;
-  var h = {'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type, X-Access-Code', 'Access-Control-Max-Age': '600'};
+  var h = {'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type, X-Access-Code, Range', 'Access-Control-Expose-Headers': 'Content-Range, Content-Length', 'Access-Control-Max-Age': '600'};
   if (allow) h['Access-Control-Allow-Origin'] = allow;
   if (allow && allow !== '*') h.Vary = 'Origin';
   return h;
@@ -178,24 +183,28 @@ function seedAudio(text, voice, speed, ref, tone) {
 /* ---------- 路由 ---------- */
 function handleApi(req, res, route) {
   if (!codeOk(req)) return fail(req, res, 403, '访问口令不对');
-  if (!rateOk(req)) return fail(req, res, 429, '太频繁了，休息一分钟再试');
+  if (route !== '/api/video/status' && !rateOk(req)) return fail(req, res, 429, '太频繁了，休息一分钟再试');   // 查动画进度很频繁，不算次数
 
   if (route === '/api/chat') {
     if (!FEAT.chat) return fail(req, res, 503, '后台还没配置 ARK_API_KEY');
     return readJSON(req, 12 * 1024 * 1024).then(function (body) {
       if (!Array.isArray(body.messages) || !body.messages.length || body.messages.length > 6) throw new Error('请求格式不对');
-      return ark('/chat/completions', {model: CFG.storyModel, messages: body.messages, temperature: 0.85, thinking: {type: 'disabled'}}, 120000);
+      var req2 = {model: CFG.storyModel, messages: body.messages, temperature: 0.85, thinking: {type: 'disabled'}};
+      var mt = parseInt(body.max_tokens, 10); if (mt > 0) req2.max_tokens = Math.min(mt, 16000);   // 动画片的长剧本
+      return ark('/chat/completions', req2, 150000);
     }).then(function (r) { send(req, res, r.status, r.text, 'application/json; charset=utf-8'); });
   }
 
   if (route === '/api/image') {
     if (!FEAT.image) return fail(req, res, 503, '后台没开画图（需要 ARK_API_KEY，且 IMAGE_MODEL 不是 off）');
-    return readJSON(req, 4 * 1024 * 1024).then(function (body) {
-      var prompt = String(body.prompt || '').slice(0, 1200); if (!prompt) throw new Error('缺少画面描述');
+    return readJSON(req, 12 * 1024 * 1024).then(function (body) {
+      var prompt = String(body.prompt || '').slice(0, 2000); if (!prompt) throw new Error('缺少画面描述');
       var size = /^\d{3,4}x\d{3,4}$/.test(body.size || '') ? body.size : '2304x1728';
       var req2 = {model: CFG.imageModel, prompt: prompt, size: size, response_format: 'b64_json', output_format: 'jpeg', watermark: body.watermark !== false};
       // 补画新角色时带上宝宝的画当参考图，照着它的画风画（只收 3MB 以内的 jpeg/png）
-      if (typeof body.image === 'string' && body.image.length < 3 * 1024 * 1024 && /^data:image\/(jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(body.image)) req2.image = body.image;
+      var okImg = function (x) { return typeof x === 'string' && x.length < 3 * 1024 * 1024 && /^data:image\/(jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(x); };
+      if (okImg(body.image)) req2.image = body.image;
+      else if (Array.isArray(body.image) && body.image.length <= 4 && body.image.every(okImg)) req2.image = body.image;   // 画分镜：参考定妆照
       return ark('/images/generations', req2, 180000);
     }).then(function (r) { send(req, res, r.status, r.text, 'application/json; charset=utf-8'); });
   }
@@ -211,6 +220,43 @@ function handleApi(req, res, route) {
       } else if (!VOICES[voice]) voice = 'mom';
       return seedAudio(text, voice, speed, ref, body.tone);
     }).then(function (buf) { send(req, res, 200, buf, 'audio/mpeg'); });
+  }
+
+  if (route === '/api/video') {   // 让分镜动起来：分镜图当第一帧交给 Seedance（异步任务）
+    if (!FEAT.video) return fail(req, res, 503, '后台没开动画片（需要 ARK_API_KEY，且 VIDEO_MODEL 不是 off）');
+    return readJSON(req, 8 * 1024 * 1024).then(function (body) {
+      var prompt = String(body.prompt || '').slice(0, 800), img = String(body.image || '');
+      if (!prompt || !/^data:image\/(jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(img) || img.length > 6 * 1024 * 1024) throw new Error('缺少分镜图或动作描述');
+      var dur = Math.max(4, Math.min(15, parseInt(body.duration, 10) || 6)), res2 = /^(480p|720p|1080p)$/.test(body.resolution) ? body.resolution : '720p';
+      // 首帧模式不传 ratio：画面比例跟着分镜图走
+      return ark('/contents/generations/tasks', {model: CFG.videoModel, content: [{type: 'text', text: prompt}, {type: 'image_url', image_url: {url: img}, role: 'first_frame'}],
+        duration: dur, resolution: res2, generate_audio: body.audio !== false, watermark: false}, 60000);
+    }).then(function (r) { send(req, res, r.status, r.text, 'application/json; charset=utf-8'); });
+  }
+  if (route === '/api/video/status') {
+    if (!FEAT.video) return fail(req, res, 503, '后台没开动画片');
+    return readJSON(req, 64 * 1024).then(function (body) {
+      var id = String(body.id || ''); if (!/^[\w-]{6,80}$/.test(id)) throw new Error('缺少任务编号');
+      return fetch(CFG.arkBase + '/contents/generations/tasks/' + encodeURIComponent(id), {headers: {Authorization: 'Bearer ' + CFG.arkKey}, signal: timeout(30000)})
+        .then(function (r) { return r.text().then(function (t) { send(req, res, r.status, t, 'application/json; charset=utf-8'); }); });
+    });
+  }
+  if (route === '/api/keep') {   // 画好的片段只保留 24 小时：下载到后台的「动画片」文件夹，以后一直能看，也能合成整部动画片
+    if (!FEAT.video) return fail(req, res, 503, '后台没开动画片');
+    return readJSON(req, 64 * 1024).then(function (body) {
+      var u; try { u = new URL(String(body.url || '')); } catch (e) { throw new Error('缺少视频地址'); }
+      if (u.protocol !== 'https:' || !/(\.volces\.com|\.volccdn\.com|\.bytecdn\.cn|\.byteimg\.com)$/.test(u.hostname)) throw new Error('只能存火山引擎的视频');
+      var name = String(body.name || '').replace(/[^\w-]/g, '').slice(0, 80); if (!name) throw new Error('缺少文件名');
+      var file = path.join(MOVIE_DIR, name + '.mp4');
+      if (fs.existsSync(file)) return send(req, res, 200, {path: '/movie/' + name + '.mp4'});
+      return fetch(u.href, {signal: timeout(180000)}).then(function (d) {
+        if (!d.ok) throw new Error('下载视频失败 ' + d.status);
+        return d.arrayBuffer();
+      }).then(function (ab) {
+        fs.mkdirSync(MOVIE_DIR, {recursive: true}); fs.writeFileSync(file, Buffer.from(ab));
+        send(req, res, 200, {path: '/movie/' + name + '.mp4'});
+      });
+    });
   }
 
   if (route === '/api/asr') {
@@ -243,8 +289,8 @@ var server = http.createServer(function (req, res) {
   if (req.method === 'GET' && route === '/api/health') {
     var authed = codeOk(req);
     return send(req, res, 200, {ok: true, app: 'bb-storybook', needCode: !!CFG.code, authed: authed,
-      chat: authed && FEAT.chat, image: authed && FEAT.image, tts: authed && FEAT.tts, asr: authed && FEAT.asr,
-      storyModel: CFG.storyModel, audioModel: FEAT.tts ? CFG.audioModel : '', imageModel: FEAT.image ? CFG.imageModel : '', voices: Object.keys(VOICES)});
+      chat: authed && FEAT.chat, image: authed && FEAT.image, tts: authed && FEAT.tts, asr: authed && FEAT.asr, video: authed && FEAT.video, keep: authed && FEAT.video,
+      storyModel: CFG.storyModel, audioModel: FEAT.tts ? CFG.audioModel : '', imageModel: FEAT.image ? CFG.imageModel : '', videoModel: FEAT.video ? CFG.videoModel : '', voices: Object.keys(VOICES)});
   }
   if (req.method === 'POST' && route.indexOf('/api/') === 0) {
     var p;
@@ -260,6 +306,18 @@ var server = http.createServer(function (req, res) {
     if (!f) return send(req, res, 404, '没找到页面文件：请把「宝宝的童话书.html」放在 server.js 同一个文件夹');
     return send(req, res, 200, fs.readFileSync(f), 'text/html; charset=utf-8');
   }
+  if (req.method === 'GET' && route.indexOf('/movie/') === 0) {
+    var nm = route.slice(7); if (!/^[\w-]+\.mp4$/.test(nm)) return fail(req, res, 404, '没有这个片段');
+    var fp = path.join(MOVIE_DIR, nm); if (!fs.existsSync(fp)) return fail(req, res, 404, '没有这个片段');
+    var size = fs.statSync(fp).size, rg = /bytes=(\d*)-(\d*)/.exec(req.headers.range || ''), h = corsHeaders(req);
+    h['Content-Type'] = 'video/mp4'; h['Accept-Ranges'] = 'bytes';
+    if (rg) {
+      var a = rg[1] ? parseInt(rg[1], 10) : 0, b = rg[2] ? parseInt(rg[2], 10) : size - 1; if (a >= size) { res.writeHead(416, h); return res.end(); }
+      b = Math.min(b, size - 1); h['Content-Range'] = 'bytes ' + a + '-' + b + '/' + size; h['Content-Length'] = b - a + 1;
+      res.writeHead(206, h); return fs.createReadStream(fp, {start: a, end: b}).pipe(res);
+    }
+    h['Content-Length'] = size; res.writeHead(200, h); return fs.createReadStream(fp).pipe(res);
+  }
   if (route === '/favicon.ico') { res.writeHead(204); return res.end(); }
   fail(req, res, 404, '页面不存在');
 });
@@ -269,6 +327,7 @@ server.listen(CFG.port, function () {
   console.log('  看图写故事：' + (FEAT.chat ? '✓ ' + CFG.storyModel : '✗ 没配 ARK_API_KEY'));
   console.log('  豆包朗读：  ' + (FEAT.tts ? '✓ ' + CFG.audioModel + '（6 个固定音色 + 自己录的声音）' : '✗ 关闭，朗读会用手机自带的声音'));
   console.log('  画背景/新角色：' + (FEAT.image ? '✓ ' + CFG.imageModel : '✗ 关闭'));
+  console.log('  动画片：    ' + (FEAT.video ? '✓ ' + CFG.videoModel + '（片段存在 ' + MOVIE_DIR + '）' : '✗ 关闭'));
   console.log('  听宝宝说话：' + (FEAT.asr ? '✓ 豆包语音识别（' + (CFG.spKey ? 'API Key' : 'APP ID + Access Token') + '）' : '✗ 没配（可选），宝宝可以打字'));
   console.log('  访问口令：  ' + (CFG.code ? '已设置' : '没设置（公开部署建议设置 ACCESS_CODE）'));
 });

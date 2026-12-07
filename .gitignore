@@ -5,3 +5,6 @@
 
 node_modules/
 .DS_Store
+
+# 后台存下来的动画片片段
+动画片/
